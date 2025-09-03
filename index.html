@@ -3,34 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบออกใบเสร็จออนไลน์</title>
+    <title>ระบบออกใบเสร็จออนไลน์ - GitHub Edition</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Sarabun', sans-serif; }
+        .github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}
+        @keyframes octocat-wave{0%,20%,60%,100%{transform:rotate(0)}40%,80%{transform:rotate(-25deg)}}
+        @media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}
     </style>
 </head>
-<body class="bg-purple-50 min-h-screen">
-    <!-- Login Screen -->
-    <div id="loginScreen" class="min-h-screen flex items-center justify-center">
-        <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
-            <div class="text-center mb-8">
-                <h1 class="text-3xl font-bold text-purple-800 mb-2">ระบบออกใบเสร็จ</h1>
-                <p class="text-purple-600">เข้าสู่ระบบเพื่อจัดการใบเสร็จ</p>
+<body class="bg-gradient-to-br from-purple-50 to-blue-50 min-h-screen">
+    <!-- GitHub Corner -->
+    <a href="https://github.com/yourusername/receipt-system" class="github-corner" aria-label="View source on GitHub">
+        <svg width="80" height="80" viewBox="0 0 250 250" style="fill:#151513; color:#fff; position: absolute; top: 0; border: 0; right: 0; z-index: 1000;" aria-hidden="true">
+            <path d="m0,0 0,250 250,0 0,-250 z"></path>
+            <path d="m127.5,110c-5.5,0 -10,4.5 -10,10 0,5.5 4.5,10 10,10 5.5,0 10,-4.5 10,-10 0,-5.5 -4.5,-10 -10,-10 z m67.5,10c0,6.9 -5.6,12.5 -12.5,12.5 -13.9,0 -19.3,2.4 -19.3,6.4 0,3.6 4.6,6.6 9.4,6.6 8.2,0 13.1,-8.3 13.1,-15.5 z" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+            <path d="m115,115c15.9,0 22.6,9.4 22.6,21.7 0,15.3 -9.6,24.9 -25.6,24.9 -8.6,0 -15.6,-2.9 -19.3,-8.1 -5.1,-7.4 -5.1,-16.8 -5.1,-24.2 0,-8.2 0,-16.5 4.4,-22.8 2.9,-4.2 7.7,-6.5 12.8,-6.5 z m-58,58c-2.1,0 -4.2,-0.9 -5.6,-2.3 -1.6,-1.4 -1.6,-3.9 0,-5.3 l27.2,-27.2c1.4,-1.4 3.9,-1.4 5.3,0 1.4,1.4 1.4,3.9 0,5.3 l-27.2,27.2c-1.4,1.4 -3.2,2.3 -5.6,2.3 z" fill="currentColor" class="octo-body"></path>
+        </svg>
+    </a>
+
+    <!-- Header -->
+    <header class="bg-white shadow-lg border-b-4 border-purple-500">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-purple-600 p-3 rounded-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">ระบบออกใบเสร็จออนไลน์</h1>
+                        <p class="text-purple-600 text-sm">GitHub Open Source Edition</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2 bg-green-100 px-3 py-1 rounded-full">
+                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        <span class="text-green-700 text-sm font-medium">Online</span>
+                    </div>
+                    <button onclick="showInfo()" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+                        <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        เกี่ยวกับ
+                    </button>
+                </div>
             </div>
+        </div>
+    </header>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center px-4">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md border border-purple-100">
+            <div class="text-center mb-8">
+                <div class="bg-gradient-to-r from-purple-600 to-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">เข้าสู่ระบบ</h2>
+                <p class="text-gray-600">กรุณาเข้าสู่ระบบเพื่อใช้งาน</p>
+            </div>
+            
             <form id="loginForm" class="space-y-6">
                 <div>
-                    <label class="block text-purple-700 font-medium mb-2">ชื่อผู้ใช้</label>
-                    <input type="text" id="username" class="w-full px-4 py-3 border border-purple-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="กรอกชื่อผู้ใช้" required>
+                    <label class="block text-gray-700 font-medium mb-2">ชื่อผู้ใช้</label>
+                    <div class="relative">
+                        <input type="text" id="username" class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="กรอกชื่อผู้ใช้" required>
+                        <svg class="w-5 h-5 text-gray-400 absolute left-4 top-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
                 </div>
+                
                 <div>
-                    <label class="block text-purple-700 font-medium mb-2">รหัสผ่าน</label>
-                    <input type="password" id="password" class="w-full px-4 py-3 border border-purple-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="กรอกรหัสผ่าน" required>
+                    <label class="block text-gray-700 font-medium mb-2">รหัสผ่าน</label>
+                    <div class="relative">
+                        <input type="password" id="password" class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="กรอกรหัสผ่าน" required>
+                        <svg class="w-5 h-5 text-gray-400 absolute left-4 top-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                    </div>
                 </div>
-                <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition duration-200 font-medium">เข้าสู่ระบบ</button>
+                
+                <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 rounded-lg hover:from-purple-700 hover:to-blue-700 transition duration-200 font-medium transform hover:scale-105">
+                    เข้าสู่ระบบ
+                </button>
             </form>
-            <div class="mt-4 text-sm text-purple-600 text-center">
-                <p>ทดลองใช้: admin / password</p>
+            
+            <div class="mt-6 text-center">
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-sm">
+                    <div class="flex items-center justify-center mb-2">
+                        <svg class="w-5 h-5 text-yellow-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="font-semibold text-yellow-800">ทดลองใช้งาน</span>
+                    </div>
+                    <p class="text-yellow-700 mb-2">ชื่อผู้ใช้: <code class="bg-yellow-100 px-2 py-1 rounded">admin</code></p>
+                    <p class="text-yellow-700">รหัสผ่าน: <code class="bg-yellow-100 px-2 py-1 rounded">password</code></p>
+                </div>
+            </div>
+            
+            <div class="mt-6 text-center">
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm">
+                    <div class="flex items-center justify-center mb-2">
+                        <svg class="w-5 h-5 text-blue-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                        <span class="font-semibold text-blue-800">GitHub Features</span>
+                    </div>
+                    <ul class="text-blue-700 text-left space-y-1">
+                        <li>• 💾 ข้อมูลบันทึกใน LocalStorage</li>
+                        <li>• 📱 รองรับทุกอุปกรณ์ (Responsive)</li>
+                        <li>• 🔒 ปลอดภัย (Client-side only)</li>
+                        <li>• 🚀 ใช้งานได้ทันที (No Backend)</li>
+                        <li>• 📄 ส่งออก PDF ได้</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
@@ -38,9 +129,17 @@
     <!-- Loading Screen -->
     <div id="loadingScreen" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50">
         <div class="flex items-center justify-center min-h-screen">
-            <div class="bg-white p-6 rounded-lg shadow-lg text-center">
-                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
-                <p class="text-purple-700">กำลังประมวลผล...</p>
+            <div class="bg-white p-8 rounded-2xl shadow-2xl text-center">
+                <div class="relative">
+                    <div class="animate-spin rounded-full h-16 w-16 border-4 border-purple-200 border-t-purple-600 mx-auto mb-4"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <p class="text-gray-700 font-medium">กำลังประมวลผล...</p>
+                <p class="text-gray-500 text-sm mt-1">โปรดรอสักครู่</p>
             </div>
         </div>
     </div>
@@ -48,72 +147,158 @@
     <!-- Main Application -->
     <div id="mainApp" class="hidden">
         <!-- Navigation -->
-        <nav class="bg-purple-800 text-white p-4">
-            <div class="container mx-auto flex justify-between items-center">
-                <h1 class="text-xl font-bold">ระบบออกใบเสร็จออนไลน์</h1>
-                <div class="space-x-4">
-                    <button onclick="showSection('customers')" class="px-4 py-2 bg-purple-700 rounded hover:bg-purple-600 transition">จัดการลูกค้า</button>
-                    <button onclick="showSection('receipt')" class="px-4 py-2 bg-purple-700 rounded hover:bg-purple-600 transition">สร้างใบเสร็จ</button>
-                    <button onclick="showSection('reports')" class="px-4 py-2 bg-purple-700 rounded hover:bg-purple-600 transition">รายงานใบเสร็จ</button>
-                    <button onclick="logout()" class="px-4 py-2 bg-red-600 rounded hover:bg-red-700 transition">ออกจากระบบ</button>
+        <nav class="bg-white shadow-lg border-b border-gray-200 sticky top-0 z-40">
+            <div class="container mx-auto px-6">
+                <div class="flex justify-between items-center py-4">
+                    <div class="flex items-center space-x-8">
+                        <div class="flex items-center space-x-2">
+                            <div class="bg-purple-600 p-2 rounded-lg">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                            <span class="font-bold text-gray-800">Receipt System</span>
+                        </div>
+                        
+                        <div class="hidden md:flex space-x-1">
+                            <button onclick="showSection('customers')" class="nav-btn px-4 py-2 rounded-lg text-gray-600 hover:text-purple-600 hover:bg-purple-50 transition">
+                                <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                                จัดการลูกค้า
+                            </button>
+                            <button onclick="showSection('receipt')" class="nav-btn px-4 py-2 rounded-lg text-gray-600 hover:text-purple-600 hover:bg-purple-50 transition">
+                                <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                                สร้างใบเสร็จ
+                            </button>
+                            <button onclick="showSection('reports')" class="nav-btn px-4 py-2 rounded-lg text-gray-600 hover:text-purple-600 hover:bg-purple-50 transition">
+                                <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                                รายงาน
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="hidden md:flex items-center space-x-2 bg-gray-100 px-3 py-2 rounded-lg">
+                            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span class="text-gray-600 text-sm" id="currentDate"></span>
+                        </div>
+                        
+                        <button onclick="exportData()" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition">
+                            <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Export
+                        </button>
+                        
+                        <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+                            <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                            </svg>
+                            ออกจากระบบ
+                        </button>
+                    </div>
                 </div>
             </div>
         </nav>
 
         <!-- Customer Management Section -->
         <div id="customersSection" class="container mx-auto p-6">
-            <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
-                <h2 class="text-2xl font-bold text-purple-800 mb-6">จัดการข้อมูลลูกค้า</h2>
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-6 border border-gray-100">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">จัดการข้อมูลลูกค้า</h2>
+                        <p class="text-gray-600">เพิ่ม แก้ไข และจัดการข้อมูลลูกค้าของคุณ</p>
+                    </div>
+                    <div class="bg-purple-100 p-4 rounded-xl">
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                </div>
                 
                 <!-- Add Customer Form -->
-                <div class="grid md:grid-cols-2 gap-6 mb-6">
-                    <div>
-                        <h3 class="text-lg font-semibold text-purple-700 mb-4">เพิ่มลูกค้าใหม่</h3>
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-6 flex items-center">
+                            <svg class="w-6 h-6 text-purple-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                            เพิ่มลูกค้าใหม่
+                        </h3>
                         <form id="customerForm" class="space-y-4">
                             <input type="hidden" id="editCustomerId">
                             <div>
-                                <label class="block text-purple-700 font-medium mb-1">ชื่อ-นามสกุล</label>
-                                <input type="text" id="customerName" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500" required>
+                                <label class="block text-gray-700 font-medium mb-2">ชื่อ-นามสกุล *</label>
+                                <input type="text" id="customerName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="กรอกชื่อ-นามสกุล" required>
                             </div>
                             <div>
-                                <label class="block text-purple-700 font-medium mb-1">หน่วยงาน</label>
-                                <input type="text" id="customerOrg" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <label class="block text-gray-700 font-medium mb-2">หน่วยงาน/บริษัท</label>
+                                <input type="text" id="customerOrg" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="กรอกชื่อหน่วยงาน">
                             </div>
                             <div>
-                                <label class="block text-purple-700 font-medium mb-1">ที่อยู่</label>
-                                <textarea id="customerAddress" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500" rows="3"></textarea>
+                                <label class="block text-gray-700 font-medium mb-2">ที่อยู่</label>
+                                <textarea id="customerAddress" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" rows="3" placeholder="กรอกที่อยู่"></textarea>
                             </div>
-                            <div>
-                                <label class="block text-purple-700 font-medium mb-1">เบอร์โทร</label>
-                                <input type="tel" id="customerPhone" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">เบอร์โทร</label>
+                                    <input type="tel" id="customerPhone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="0xx-xxx-xxxx">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">อีเมล</label>
+                                    <input type="email" id="customerEmail" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="email@example.com">
+                                </div>
                             </div>
-                            <div>
-                                <label class="block text-purple-700 font-medium mb-1">อีเมล</label>
-                                <input type="email" id="customerEmail" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
-                            </div>
-                            <div class="flex space-x-2">
-                                <button type="submit" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">บันทึก</button>
-                                <button type="button" onclick="clearCustomerForm()" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 transition">ล้างข้อมูล</button>
+                            <div class="flex space-x-3 pt-4">
+                                <button type="submit" class="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 rounded-lg hover:from-purple-700 hover:to-blue-700 transition font-medium">
+                                    <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    บันทึก
+                                </button>
+                                <button type="button" onclick="clearCustomerForm()" class="px-6 bg-gray-500 text-white py-3 rounded-lg hover:bg-gray-600 transition font-medium">
+                                    <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                    ล้าง
+                                </button>
                             </div>
                         </form>
                     </div>
                     
                     <!-- Customer List -->
-                    <div>
-                        <h3 class="text-lg font-semibold text-purple-700 mb-4">รายชื่อลูกค้า</h3>
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-6 flex items-center">
+                            <svg class="w-6 h-6 text-purple-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                            รายชื่อลูกค้า
+                        </h3>
                         <div class="mb-4">
-                            <input type="text" id="searchCustomer" placeholder="ค้นหาลูกค้า..." class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <div class="relative">
+                                <input type="text" id="searchCustomer" placeholder="ค้นหาลูกค้า..." class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                <svg class="w-5 h-5 text-gray-400 absolute left-4 top-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                            </div>
                         </div>
-                        <div class="max-h-96 overflow-y-auto">
-                            <table class="w-full text-sm">
-                                <thead class="bg-purple-100">
+                        <div class="bg-white rounded-lg border border-gray-200 max-h-96 overflow-y-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-100 sticky top-0">
                                     <tr>
-                                        <th class="px-3 py-2 text-left text-purple-800">ชื่อ</th>
-                                        <th class="px-3 py-2 text-left text-purple-800">หน่วยงาน</th>
-                                        <th class="px-3 py-2 text-center text-purple-800">จัดการ</th>
+                                        <th class="px-4 py-3 text-left text-gray-700 font-medium">ชื่อ</th>
+                                        <th class="px-4 py-3 text-left text-gray-700 font-medium">หน่วยงาน</th>
+                                        <th class="px-4 py-3 text-center text-gray-700 font-medium">จัดการ</th>
                                     </tr>
                                 </thead>
-                                <tbody id="customerList" class="divide-y divide-purple-100">
+                                <tbody id="customerList" class="divide-y divide-gray-100">
                                 </tbody>
                             </table>
                         </div>
@@ -124,120 +309,166 @@
 
         <!-- Receipt Creation Section -->
         <div id="receiptSection" class="container mx-auto p-6 hidden">
-            <div class="bg-white rounded-lg shadow-lg p-6">
-                <h2 class="text-2xl font-bold text-purple-800 mb-6">สร้างใบเสร็จรับเงิน</h2>
+            <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">สร้างใบเสร็จรับเงิน</h2>
+                        <p class="text-gray-600">สร้างใบเสร็จสำหรับลูกค้าของคุณ</p>
+                    </div>
+                    <div class="bg-green-100 p-4 rounded-xl">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                </div>
                 
-                <form id="receiptForm" class="space-y-6">
+                <form id="receiptForm" class="space-y-8">
                     <!-- Receipt Header -->
-                    <div class="grid md:grid-cols-3 gap-4">
-                        <div>
-                            <label class="block text-purple-700 font-medium mb-2">เลขที่ใบเสร็จ</label>
-                            <input type="text" id="receiptNumber" class="w-full px-3 py-2 border border-purple-200 rounded bg-gray-100" readonly>
-                        </div>
-                        <div>
-                            <label class="block text-purple-700 font-medium mb-2">วันที่</label>
-                            <input type="date" id="receiptDate" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">ข้อมูลใบเสร็จ</h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">เลขที่ใบเสร็จ</label>
+                                <input type="text" id="receiptNumber" class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-100" readonly>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">วันที่</label>
+                                <input type="date" id="receiptDate" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
                         </div>
                     </div>
 
                     <!-- Customer Selection -->
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-purple-700 font-medium mb-2">เลือกลูกค้า</label>
-                            <select id="customerSelect" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
-                                <option value="">-- เลือกลูกค้า หรือกรอกใหม่ --</option>
-                            </select>
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">ข้อมูลลูกค้า</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">เลือกลูกค้า</label>
+                                <select id="customerSelect" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    <option value="">-- เลือกลูกค้า หรือกรอกใหม่ --</option>
+                                </select>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Customer Details -->
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-purple-700 font-medium mb-2">ชื่อผู้ชำระเงิน</label>
-                            <input type="text" id="payerName" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500" required>
+                        <!-- Customer Details -->
+                        <div class="grid md:grid-cols-2 gap-4 mt-4">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">ชื่อผู้ชำระเงิน *</label>
+                                <input type="text" id="payerName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="กรอกชื่อผู้ชำระเงิน" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">หน่วยงาน</label>
+                                <input type="text" id="payerOrg" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="กรอกชื่อหน่วยงาน">
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-purple-700 font-medium mb-2">หน่วยงาน</label>
-                            <input type="text" id="payerOrg" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        
+                        <div class="mt-4">
+                            <label class="block text-gray-700 font-medium mb-2">ที่อยู่</label>
+                            <textarea id="payerAddress" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" rows="3" placeholder="กรอกที่อยู่"></textarea>
                         </div>
-                    </div>
-                    
-                    <div>
-                        <label class="block text-purple-700 font-medium mb-2">ที่อยู่</label>
-                        <textarea id="payerAddress" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500" rows="3"></textarea>
                     </div>
 
                     <!-- Items Table -->
-                    <div>
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="text-lg font-semibold text-purple-700">รายการสินค้า/บริการ</h3>
-                            <button type="button" onclick="addItem()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">เพิ่มรายการ</button>
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-lg font-semibold text-gray-800">รายการสินค้า/บริการ</h3>
+                            <button type="button" onclick="addItem()" class="bg-gradient-to-r from-green-500 to-blue-500 text-white px-6 py-3 rounded-lg hover:from-green-600 hover:to-blue-600 transition font-medium">
+                                <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                                เพิ่มรายการ
+                            </button>
                         </div>
                         
-                        <div class="overflow-x-auto">
-                            <table class="w-full border border-purple-200">
-                                <thead class="bg-purple-100">
-                                    <tr>
-                                        <th class="px-3 py-2 text-purple-800 border border-purple-200">ลำดับ</th>
-                                        <th class="px-3 py-2 text-purple-800 border border-purple-200">รายการ</th>
-                                        <th class="px-3 py-2 text-purple-800 border border-purple-200">จำนวน</th>
-                                        <th class="px-3 py-2 text-purple-800 border border-purple-200">ราคาต่อหน่วย</th>
-                                        <th class="px-3 py-2 text-purple-800 border border-purple-200">จำนวนเงิน</th>
-                                        <th class="px-3 py-2 text-purple-800 border border-purple-200">จัดการ</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="itemsTable">
-                                </tbody>
-                            </table>
+                        <div class="bg-white rounded-lg border border-gray-200 overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-gray-100">
+                                        <tr>
+                                            <th class="px-4 py-3 text-gray-700 font-medium">ลำดับ</th>
+                                            <th class="px-4 py-3 text-gray-700 font-medium text-left">รายการ</th>
+                                            <th class="px-4 py-3 text-gray-700 font-medium">จำนวน</th>
+                                            <th class="px-4 py-3 text-gray-700 font-medium">ราคาต่อหน่วย</th>
+                                            <th class="px-4 py-3 text-gray-700 font-medium">จำนวนเงิน</th>
+                                            <th class="px-4 py-3 text-gray-700 font-medium">จัดการ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="itemsTable" class="divide-y divide-gray-100">
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Total -->
-                    <div class="bg-purple-50 p-4 rounded">
-                        <div class="flex justify-between items-center text-lg font-semibold text-purple-800">
+                    <div class="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-xl border border-purple-200">
+                        <div class="flex justify-between items-center text-2xl font-bold text-gray-800 mb-2">
                             <span>รวมเป็นเงิน:</span>
-                            <span id="totalAmount">0.00 บาท</span>
+                            <span id="totalAmount" class="text-purple-600">0.00 บาท</span>
                         </div>
-                        <div class="mt-2 text-purple-700">
+                        <div class="text-gray-700">
                             <span class="font-medium">ตัวอักษร: </span>
-                            <span id="totalText">ศูนย์บาทถ้วน</span>
+                            <span id="totalText" class="italic">ศูนย์บาทถ้วน</span>
                         </div>
                     </div>
 
                     <!-- Payment Slip Upload -->
-                    <div>
-                        <label class="block text-purple-700 font-medium mb-2">แนบสลิปโอนเงิน (ถ้ามี)</label>
-                        <div class="border-2 border-dashed border-purple-300 rounded-lg p-6 text-center">
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">แนบสลิปโอนเงิน (ถ้ามี)</h3>
+                        <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-purple-400 transition">
                             <input type="file" id="paymentSlip" accept="image/*" class="hidden" onchange="handleFileUpload(this)">
                             <div id="uploadArea" onclick="document.getElementById('paymentSlip').click()" class="cursor-pointer">
-                                <svg class="mx-auto h-12 w-12 text-purple-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                <svg class="mx-auto h-16 w-16 text-gray-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
                                     <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
-                                <p class="text-purple-600 font-medium">คลิกเพื่อเลือกไฟล์รูป</p>
-                                <p class="text-purple-500 text-sm">รองรับไฟล์ JPG, PNG, GIF</p>
+                                <p class="text-gray-600 font-medium text-lg mb-2">คลิกเพื่อเลือกไฟล์รูป</p>
+                                <p class="text-gray-500">รองรับไฟล์ JPG, PNG, GIF (ขนาดไม่เกิน 5MB)</p>
                             </div>
                             <div id="previewArea" class="hidden">
-                                <img id="imagePreview" class="mx-auto max-w-xs max-h-48 rounded-lg shadow-md mb-4">
-                                <div class="flex justify-center space-x-2">
-                                    <button type="button" onclick="removeImage()" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">ลบรูป</button>
-                                    <button type="button" onclick="document.getElementById('paymentSlip').click()" class="bg-purple-500 text-white px-3 py-1 rounded text-sm hover:bg-purple-600">เปลี่ยนรูป</button>
+                                <img id="imagePreview" class="mx-auto max-w-xs max-h-64 rounded-lg shadow-lg mb-4">
+                                <div class="flex justify-center space-x-3">
+                                    <button type="button" onclick="removeImage()" class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-600 transition">
+                                        <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                        </svg>
+                                        ลบรูป
+                                    </button>
+                                    <button type="button" onclick="document.getElementById('paymentSlip').click()" class="bg-purple-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-purple-600 transition">
+                                        <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                                        </svg>
+                                        เปลี่ยนรูป
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Signature -->
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-purple-700 font-medium mb-2">ชื่อผู้รับเงิน</label>
-                            <input type="text" id="receiverName" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="ชื่อผู้รับเงิน">
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">ข้อมูลผู้รับเงิน</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">ชื่อผู้รับเงิน</label>
+                                <input type="text" id="receiverName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="กรอกชื่อผู้รับเงิน">
+                            </div>
                         </div>
                     </div>
 
                     <!-- Actions -->
-                    <div class="flex space-x-4">
-                        <button type="button" onclick="saveAndCreateReceipt()" class="bg-purple-600 text-white px-6 py-3 rounded hover:bg-purple-700 transition font-medium">บันทึกและสร้างใบเสร็จ</button>
-                        <button type="button" onclick="clearReceipt()" class="bg-gray-500 text-white px-6 py-3 rounded hover:bg-gray-600 transition font-medium">ล้างข้อมูล</button>
+                    <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 pt-6">
+                        <button type="button" onclick="saveAndCreateReceipt()" class="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 text-white py-4 rounded-lg hover:from-purple-700 hover:to-blue-700 transition font-medium text-lg">
+                            <svg class="w-6 h-6 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            บันทึกและสร้างใบเสร็จ
+                        </button>
+                        <button type="button" onclick="clearReceipt()" class="px-8 bg-gray-500 text-white py-4 rounded-lg hover:bg-gray-600 transition font-medium">
+                            <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                            ล้างข้อมูล
+                        </button>
                     </div>
                 </form>
             </div>
@@ -245,64 +476,90 @@
 
         <!-- Reports Section -->
         <div id="reportsSection" class="container mx-auto p-6 hidden">
-            <div class="bg-white rounded-lg shadow-lg p-6">
-                <h2 class="text-2xl font-bold text-purple-800 mb-6">รายงานใบเสร็จรับเงิน</h2>
+            <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">รายงานใบเสร็จรับเงิน</h2>
+                        <p class="text-gray-600">ดูและจัดการใบเสร็จทั้งหมด</p>
+                    </div>
+                    <div class="bg-blue-100 p-4 rounded-xl">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                </div>
                 
                 <!-- Search and Filter -->
-                <div class="grid md:grid-cols-5 gap-4 mb-6">
-                    <div>
-                        <label class="block text-purple-700 font-medium mb-2">ค้นหาเลขที่ใบเสร็จ</label>
-                        <input type="text" id="searchReceiptNo" placeholder="กรอกเลขที่ใบเสร็จ..." class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                    <div>
-                        <label class="block text-purple-700 font-medium mb-2">วันที่เริ่มต้น</label>
-                        <input type="date" id="startDate" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                    <div>
-                        <label class="block text-purple-700 font-medium mb-2">วันที่สิ้นสุด</label>
-                        <input type="date" id="endDate" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                    <div class="flex items-end">
-                        <button onclick="searchReceipts()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition w-full">ค้นหา</button>
-                    </div>
-                    <div class="flex items-end">
-                        <button onclick="refreshReceipts()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition w-full">รีเฟรช</button>
+                <div class="bg-gray-50 p-6 rounded-xl mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">ค้นหาและกรองข้อมูล</h3>
+                    <div class="grid md:grid-cols-5 gap-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">เลขที่ใบเสร็จ</label>
+                            <input type="text" id="searchReceiptNo" placeholder="กรอกเลขที่ใบเสร็จ..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">วันที่เริ่มต้น</label>
+                            <input type="date" id="startDate" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">วันที่สิ้นสุด</label>
+                            <input type="date" id="endDate" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="searchReceipts()" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition font-medium">
+                                <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                                ค้นหา
+                            </button>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="refreshReceipts()" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-medium">
+                                <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                                รีเฟรช
+                            </button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Receipt List -->
-                <div class="overflow-x-auto">
-                    <table class="w-full border border-purple-200">
-                        <thead class="bg-purple-100">
-                            <tr>
-                                <th class="px-4 py-3 text-left text-purple-800 border border-purple-200">เลขที่ใบเสร็จ</th>
-                                <th class="px-4 py-3 text-left text-purple-800 border border-purple-200">วันที่</th>
-                                <th class="px-4 py-3 text-left text-purple-800 border border-purple-200">ผู้ชำระเงิน</th>
-                                <th class="px-4 py-3 text-left text-purple-800 border border-purple-200">หน่วยงาน</th>
-                                <th class="px-4 py-3 text-right text-purple-800 border border-purple-200">จำนวนเงิน</th>
-                                <th class="px-4 py-3 text-center text-purple-800 border border-purple-200">สลิป</th>
-                                <th class="px-4 py-3 text-center text-purple-800 border border-purple-200">จัดการ</th>
-                            </tr>
-                        </thead>
-                        <tbody id="receiptsList" class="divide-y divide-purple-100">
-                        </tbody>
-                    </table>
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden mb-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-gray-700 font-medium">เลขที่ใบเสร็จ</th>
+                                    <th class="px-6 py-4 text-left text-gray-700 font-medium">วันที่</th>
+                                    <th class="px-6 py-4 text-left text-gray-700 font-medium">ผู้ชำระเงิน</th>
+                                    <th class="px-6 py-4 text-left text-gray-700 font-medium">หน่วยงาน</th>
+                                    <th class="px-6 py-4 text-right text-gray-700 font-medium">จำนวนเงิน</th>
+                                    <th class="px-6 py-4 text-center text-gray-700 font-medium">สลิป</th>
+                                    <th class="px-6 py-4 text-center text-gray-700 font-medium">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="receiptsList" class="divide-y divide-gray-100">
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
                 <!-- Summary -->
-                <div class="mt-6 bg-purple-50 p-4 rounded">
-                    <div class="grid md:grid-cols-3 gap-4 text-center">
-                        <div>
-                            <div class="text-2xl font-bold text-purple-800" id="totalReceipts">0</div>
-                            <div class="text-purple-600">จำนวนใบเสร็จ</div>
+                <div class="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-xl border border-purple-200">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 text-center">สรุปข้อมูล</h3>
+                    <div class="grid md:grid-cols-3 gap-6 text-center">
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <div class="text-3xl font-bold text-purple-600 mb-2" id="totalReceipts">0</div>
+                            <div class="text-gray-600 font-medium">จำนวนใบเสร็จ</div>
                         </div>
-                        <div>
-                            <div class="text-2xl font-bold text-purple-800" id="totalRevenue">0.00</div>
-                            <div class="text-purple-600">รายได้รวม (บาท)</div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <div class="text-3xl font-bold text-green-600 mb-2" id="totalRevenue">0.00</div>
+                            <div class="text-gray-600 font-medium">รายได้รวม (บาท)</div>
                         </div>
-                        <div>
-                            <div class="text-2xl font-bold text-purple-800" id="avgAmount">0.00</div>
-                            <div class="text-purple-600">ค่าเฉลี่ยต่อใบเสร็จ (บาท)</div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <div class="text-3xl font-bold text-blue-600 mb-2" id="avgAmount">0.00</div>
+                            <div class="text-gray-600 font-medium">ค่าเฉลี่ยต่อใบเสร็จ (บาท)</div>
                         </div>
                     </div>
                 </div>
@@ -312,11 +569,11 @@
         <!-- Receipt Detail Modal -->
         <div id="receiptModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
             <div class="flex items-center justify-center min-h-screen p-4">
-                <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-screen overflow-y-auto">
-                    <div class="p-6">
-                        <div class="flex justify-between items-center mb-6">
-                            <h3 class="text-xl font-bold text-purple-800">รายละเอียดใบเสร็จ</h3>
-                            <button onclick="closeReceiptModal()" class="text-gray-500 hover:text-gray-700">
+                <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-screen overflow-y-auto">
+                    <div class="p-8">
+                        <div class="flex justify-between items-center mb-8">
+                            <h3 class="text-2xl font-bold text-gray-800">รายละเอียดใบเสร็จ</h3>
+                            <button onclick="closeReceiptModal()" class="text-gray-500 hover:text-gray-700 p-2 rounded-lg hover:bg-gray-100 transition">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                                 </svg>
@@ -324,14 +581,19 @@
                         </div>
                         
                         <!-- Receipt Preview -->
-                        <div id="receiptPreview" class="border border-purple-200 p-6 bg-white">
+                        <div id="receiptPreview" class="border border-gray-200 p-8 bg-white rounded-xl mb-8">
                             <!-- Receipt content will be loaded here -->
                         </div>
                         
                         <!-- Actions -->
-                        <div class="flex justify-end space-x-4 mt-6">
-                            <button onclick="downloadReceiptPDF()" class="bg-purple-600 text-white px-6 py-2 rounded hover:bg-purple-700 transition">ดาวน์โหลด PDF</button>
-                            <button onclick="closeReceiptModal()" class="bg-gray-500 text-white px-6 py-2 rounded hover:bg-gray-600 transition">ปิด</button>
+                        <div class="flex justify-end space-x-4">
+                            <button onclick="downloadReceiptPDF()" class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-3 rounded-lg hover:from-purple-700 hover:to-blue-700 transition font-medium">
+                                <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                ดาวน์โหลด PDF
+                            </button>
+                            <button onclick="closeReceiptModal()" class="bg-gray-500 text-white px-8 py-3 rounded-lg hover:bg-gray-600 transition font-medium">ปิด</button>
                         </div>
                     </div>
                 </div>
@@ -339,15 +601,89 @@
         </div>
 
         <!-- Image Viewer Modal -->
-        <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-75 hidden z-50">
+        <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-90 hidden z-50">
             <div class="flex items-center justify-center min-h-screen p-4">
                 <div class="relative max-w-4xl w-full">
-                    <button onclick="closeImageModal()" class="absolute top-4 right-4 text-white hover:text-gray-300 z-10">
+                    <button onclick="closeImageModal()" class="absolute top-4 right-4 text-white hover:text-gray-300 z-10 bg-black bg-opacity-50 p-2 rounded-full">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
                     </button>
                     <img id="modalImage" class="w-full h-auto max-h-screen object-contain rounded-lg">
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Modal -->
+        <div id="infoModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full">
+                    <div class="p-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-2xl font-bold text-gray-800">เกี่ยวกับระบบ</h3>
+                            <button onclick="closeInfoModal()" class="text-gray-500 hover:text-gray-700 p-2 rounded-lg hover:bg-gray-100 transition">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-xl">
+                                <h4 class="text-lg font-semibold text-gray-800 mb-3">🚀 ระบบออกใบเสร็จออนไลน์</h4>
+                                <p class="text-gray-600 mb-4">ระบบจัดการใบเสร็จแบบออนไลน์ที่ใช้งานง่าย รองรับการทำงานบนเว็บเบราว์เซอร์</p>
+                                
+                                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                    <div>
+                                        <h5 class="font-semibold text-gray-700 mb-2">✨ ฟีเจอร์หลัก:</h5>
+                                        <ul class="text-gray-600 space-y-1">
+                                            <li>• จัดการข้อมูลลูกค้า</li>
+                                            <li>• สร้างใบเสร็จรับเงิน</li>
+                                            <li>• แนบสลิปโอนเงิน</li>
+                                            <li>• ส่งออกเป็น PDF</li>
+                                            <li>• รายงานสรุป</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-gray-700 mb-2">🛠️ เทคโนโลยี:</h5>
+                                        <ul class="text-gray-600 space-y-1">
+                                            <li>• HTML5 + CSS3</li>
+                                            <li>• JavaScript (ES6+)</li>
+                                            <li>• Tailwind CSS</li>
+                                            <li>• LocalStorage API</li>
+                                            <li>• Responsive Design</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-green-50 p-6 rounded-xl">
+                                <h4 class="text-lg font-semibold text-gray-800 mb-3">📋 การใช้งาน</h4>
+                                <ol class="text-gray-600 space-y-2">
+                                    <li><strong>1.</strong> เพิ่มข้อมูลลูกค้าในหน้า "จัดการลูกค้า"</li>
+                                    <li><strong>2.</strong> สร้างใบเสร็จในหน้า "สร้างใบเสร็จ"</li>
+                                    <li><strong>3.</strong> แนบสลิปโอนเงิน (ถ้ามี)</li>
+                                    <li><strong>4.</strong> ดูรายงานในหน้า "รายงาน"</li>
+                                    <li><strong>5.</strong> ส่งออกข้อมูลด้วยปุ่ม "Export"</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="bg-blue-50 p-6 rounded-xl">
+                                <h4 class="text-lg font-semibold text-gray-800 mb-3">💾 การจัดเก็บข้อมูล</h4>
+                                <p class="text-gray-600 mb-3">ข้อมูลทั้งหมดจะถูกเก็บไว้ใน LocalStorage ของเบราว์เซอร์ ปลอดภัยและไม่ต้องใช้เซิร์ฟเวอร์</p>
+                                <div class="bg-yellow-100 p-3 rounded-lg">
+                                    <p class="text-yellow-800 text-sm">⚠️ <strong>หมายเหตุ:</strong> ข้อมูลจะหายหากล้างข้อมูลเบราว์เซอร์ กรุณาใช้ฟีเจอร์ Export เพื่อสำรองข้อมูล</p>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <p class="text-gray-500 text-sm">
+                                    Made with ❤️ for GitHub Community<br>
+                                    Version 2.0 - Open Source Edition
+                                </p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -362,8 +698,22 @@
         let receiptCounter = 1;
         let currentPaymentSlip = null;
 
-        // Check if running in Google Apps Script environment
-        const isGoogleAppsScript = typeof google !== 'undefined' && google.script && google.script.run;
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentDate();
+            setInterval(updateCurrentDate, 60000); // Update every minute
+        });
+
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                weekday: 'long'
+            };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('th-TH', options);
+        }
 
         // Show loading
         function showLoading() {
@@ -380,15 +730,22 @@
             const username = document.getElementById('username').value;
             const password = document.getElementById('password').value;
             
-            if (username === 'admin' && password === 'password') {
-                document.getElementById('loginScreen').classList.add('hidden');
-                document.getElementById('mainApp').classList.remove('hidden');
-                showSection('customers');
-                loadCustomers();
-                setTodayDate();
-            } else {
-                alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
-            }
+            showLoading();
+            
+            // Simulate loading time
+            setTimeout(() => {
+                if (username === 'admin' && password === 'password') {
+                    document.getElementById('loginScreen').classList.add('hidden');
+                    document.getElementById('mainApp').classList.remove('hidden');
+                    showSection('customers');
+                    loadCustomers();
+                    setTodayDate();
+                    hideLoading();
+                } else {
+                    hideLoading();
+                    alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+                }
+            }, 1000);
         });
 
         function logout() {
@@ -396,29 +753,80 @@
             document.getElementById('mainApp').classList.add('hidden');
             document.getElementById('username').value = '';
             document.getElementById('password').value = '';
+            
+            // Clear active nav button
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-purple-100', 'text-purple-600');
+                btn.classList.add('text-gray-600');
+            });
         }
 
         function showSection(section) {
+            // Hide all sections
             document.getElementById('customersSection').classList.add('hidden');
             document.getElementById('receiptSection').classList.add('hidden');
             document.getElementById('reportsSection').classList.add('hidden');
             
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-purple-100', 'text-purple-600');
+                btn.classList.add('text-gray-600');
+            });
+            
+            // Show selected section and update nav
             if (section === 'customers') {
                 document.getElementById('customersSection').classList.remove('hidden');
+                event.target.classList.add('bg-purple-100', 'text-purple-600');
+                event.target.classList.remove('text-gray-600');
                 loadCustomers();
             } else if (section === 'receipt') {
                 document.getElementById('receiptSection').classList.remove('hidden');
+                event.target.classList.add('bg-purple-100', 'text-purple-600');
+                event.target.classList.remove('text-gray-600');
                 loadCustomerOptions();
                 generateReceiptNumber();
                 setTodayDate();
             } else if (section === 'reports') {
                 document.getElementById('reportsSection').classList.remove('hidden');
+                event.target.classList.add('bg-purple-100', 'text-purple-600');
+                event.target.classList.remove('text-gray-600');
                 // Clear search fields
                 document.getElementById('searchReceiptNo').value = '';
                 document.getElementById('startDate').value = '';
                 document.getElementById('endDate').value = '';
                 loadReceipts();
             }
+        }
+
+        // Info modal
+        function showInfo() {
+            document.getElementById('infoModal').classList.remove('hidden');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.add('hidden');
+        }
+
+        // Export functionality
+        function exportData() {
+            const data = {
+                customers: customers,
+                receipts: receipts,
+                exportDate: new Date().toISOString(),
+                version: '2.0'
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `receipt-system-backup-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('ส่งออกข้อมูลเรียบร้อยแล้ว!');
         }
 
         // File upload functionality
@@ -487,32 +895,16 @@
                 address: document.getElementById('customerAddress').value,
                 phone: document.getElementById('customerPhone').value,
                 email: document.getElementById('customerEmail').value,
-                isEdit: !!currentEditId
+                createdAt: new Date().toISOString()
             };
 
-            if (isGoogleAppsScript) {
-                // Use Google Apps Script
-                google.script.run
-                    .withSuccessHandler(function(result) {
-                        hideLoading();
-                        customers = result;
-                        clearCustomerForm();
-                        displayCustomers();
-                        loadCustomerOptions();
-                        alert('บันทึกข้อมูลลูกค้าเรียบร้อยแล้ว');
-                    })
-                    .withFailureHandler(function(error) {
-                        hideLoading();
-                        alert('เกิดข้อผิดพลาด: ' + error.message);
-                    })
-                    .saveCustomer(customerData);
-            } else {
-                // Use localStorage as fallback
+            // Simulate API call
+            setTimeout(() => {
                 if (currentEditId) {
                     // Update existing customer
                     const index = customers.findIndex(c => c.id == currentEditId);
                     if (index !== -1) {
-                        customers[index] = customerData;
+                        customers[index] = { ...customerData, updatedAt: new Date().toISOString() };
                     }
                 } else {
                     // Add new customer
@@ -525,32 +917,13 @@
                 clearCustomerForm();
                 displayCustomers();
                 loadCustomerOptions();
-                alert('บันทึกข้อมูลลูกค้าเรียบร้อยแล้ว');
-            }
+                
+                // Show success message
+                showNotification('บันทึกข้อมูลลูกค้าเรียบร้อยแล้ว', 'success');
+            }, 500);
         }
 
         function loadCustomers() {
-            if (isGoogleAppsScript) {
-                showLoading();
-                google.script.run
-                    .withSuccessHandler(function(result) {
-                        hideLoading();
-                        customers = result;
-                        displayCustomers();
-                    })
-                    .withFailureHandler(function(error) {
-                        hideLoading();
-                        console.error('Error loading customers:', error);
-                        // Fallback to localStorage
-                        loadCustomersFromStorage();
-                    })
-                    .getCustomers();
-            } else {
-                loadCustomersFromStorage();
-            }
-        }
-
-        function loadCustomersFromStorage() {
             const savedCustomers = localStorage.getItem('customers');
             if (savedCustomers) {
                 customers = JSON.parse(savedCustomers);
@@ -569,13 +942,36 @@
                 (customer.organization && customer.organization.toLowerCase().includes(searchTerm))
             );
 
+            if (filteredCustomers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" class="px-4 py-8 text-center text-gray-500">ไม่พบข้อมูลลูกค้า</td></tr>';
+                return;
+            }
+
             tbody.innerHTML = filteredCustomers.map(customer => `
-                <tr class="hover:bg-purple-50">
-                    <td class="px-3 py-2">${customer.name}</td>
-                    <td class="px-3 py-2">${customer.organization || '-'}</td>
-                    <td class="px-3 py-2 text-center">
-                        <button onclick="editCustomer(${customer.id})" class="bg-blue-500 text-white px-2 py-1 rounded text-xs hover:bg-blue-600 mr-1">แก้ไข</button>
-                        <button onclick="deleteCustomer(${customer.id})" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600">ลบ</button>
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="px-4 py-3">
+                        <div class="font-medium text-gray-800">${customer.name}</div>
+                        ${customer.phone ? `<div class="text-sm text-gray-500">${customer.phone}</div>` : ''}
+                    </td>
+                    <td class="px-4 py-3">
+                        <div class="text-gray-700">${customer.organization || '-'}</div>
+                        ${customer.email ? `<div class="text-sm text-gray-500">${customer.email}</div>` : ''}
+                    </td>
+                    <td class="px-4 py-3 text-center">
+                        <div class="flex justify-center space-x-2">
+                            <button onclick="editCustomer(${customer.id})" class="bg-blue-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-blue-600 transition">
+                                <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                แก้ไข
+                            </button>
+                            <button onclick="deleteCustomer(${customer.id})" class="bg-red-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-red-600 transition">
+                                <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                                ลบ
+                            </button>
+                        </div>
                     </td>
                 </tr>
             `).join('');
@@ -600,29 +996,16 @@
 
         function deleteCustomer(id) {
             if (confirm('ต้องการลบข้อมูลลูกค้านี้หรือไม่?')) {
-                if (isGoogleAppsScript) {
-                    showLoading();
-                    google.script.run
-                        .withSuccessHandler(function(result) {
-                            hideLoading();
-                            customers = result;
-                            displayCustomers();
-                            loadCustomerOptions();
-                            alert('ลบข้อมูลลูกค้าเรียบร้อยแล้ว');
-                        })
-                        .withFailureHandler(function(error) {
-                            hideLoading();
-                            alert('เกิดข้อผิดพลาด: ' + error.message);
-                        })
-                        .deleteCustomer(id);
-                } else {
-                    // Use localStorage
+                showLoading();
+                
+                setTimeout(() => {
                     customers = customers.filter(c => c.id != id);
                     localStorage.setItem('customers', JSON.stringify(customers));
                     displayCustomers();
                     loadCustomerOptions();
-                    alert('ลบข้อมูลลูกค้าเรียบร้อยแล้ว');
-                }
+                    hideLoading();
+                    showNotification('ลบข้อมูลลูกค้าเรียบร้อยแล้ว', 'success');
+                }, 300);
             }
         }
 
@@ -658,23 +1041,9 @@
         });
 
         function generateReceiptNumber() {
-            if (isGoogleAppsScript) {
-                google.script.run
-                    .withSuccessHandler(function(counter) {
-                        document.getElementById('receiptNumber').value = String(counter).padStart(4, '0');
-                    })
-                    .withFailureHandler(function(error) {
-                        // Fallback to local counter
-                        const savedCounter = localStorage.getItem('receiptCounter') || '1';
-                        receiptCounter = parseInt(savedCounter);
-                        document.getElementById('receiptNumber').value = String(receiptCounter).padStart(4, '0');
-                    })
-                    .getReceiptCounter();
-            } else {
-                const savedCounter = localStorage.getItem('receiptCounter') || '1';
-                receiptCounter = parseInt(savedCounter);
-                document.getElementById('receiptNumber').value = String(receiptCounter).padStart(4, '0');
-            }
+            const savedCounter = localStorage.getItem('receiptCounter') || '1';
+            receiptCounter = parseInt(savedCounter);
+            document.getElementById('receiptNumber').value = String(receiptCounter).padStart(4, '0');
         }
 
         function setTodayDate() {
@@ -687,20 +1056,26 @@
             const rowCount = tbody.children.length + 1;
             
             const row = document.createElement('tr');
+            row.className = 'hover:bg-gray-50';
             row.innerHTML = `
-                <td class="px-3 py-2 border border-purple-200 text-center">${rowCount}</td>
-                <td class="px-3 py-2 border border-purple-200">
-                    <input type="text" class="w-full px-2 py-1 border-0 focus:outline-none" placeholder="รายการสินค้า/บริการ">
+                <td class="px-4 py-3 text-center font-medium text-gray-700">${rowCount}</td>
+                <td class="px-4 py-3">
+                    <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="รายการสินค้า/บริการ">
                 </td>
-                <td class="px-3 py-2 border border-purple-200">
-                    <input type="number" class="w-full px-2 py-1 border-0 focus:outline-none text-center quantity" min="1" value="1" onchange="calculateRowTotal(this)">
+                <td class="px-4 py-3">
+                    <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-center quantity" min="1" value="1" onchange="calculateRowTotal(this)">
                 </td>
-                <td class="px-3 py-2 border border-purple-200">
-                    <input type="number" class="w-full px-2 py-1 border-0 focus:outline-none text-right price" min="0" step="0.01" onchange="calculateRowTotal(this)">
+                <td class="px-4 py-3">
+                    <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-right price" min="0" step="0.01" onchange="calculateRowTotal(this)">
                 </td>
-                <td class="px-3 py-2 border border-purple-200 text-right total">0.00</td>
-                <td class="px-3 py-2 border border-purple-200 text-center">
-                    <button type="button" onclick="removeItem(this)" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600">ลบ</button>
+                <td class="px-4 py-3 text-right font-medium text-gray-800 total">0.00</td>
+                <td class="px-4 py-3 text-center">
+                    <button type="button" onclick="removeItem(this)" class="bg-red-500 text-white px-3 py-2 rounded-lg text-sm hover:bg-red-600 transition">
+                        <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                        ลบ
+                    </button>
                 </td>
             `;
             tbody.appendChild(row);
@@ -866,30 +1241,14 @@
                 items: items,
                 totalAmount: totalAmount,
                 totalText: totalText,
-                paymentSlip: currentPaymentSlip
+                paymentSlip: currentPaymentSlip,
+                createdAt: new Date().toISOString()
             };
             
             showLoading();
             
-            if (isGoogleAppsScript) {
-                google.script.run
-                    .withSuccessHandler(function(result) {
-                        hideLoading();
-                        if (result.success) {
-                            alert('บันทึกใบเสร็จเรียบร้อยแล้ว!');
-                            clearReceipt();
-                            // Create PDF
-                            createPDF(result.id);
-                        } else {
-                            alert('เกิดข้อผิดพลาดในการบันทึกใบเสร็จ');
-                        }
-                    })
-                    .withFailureHandler(function(error) {
-                        hideLoading();
-                        alert('เกิดข้อผิดพลาด: ' + error.message);
-                    })
-                    .saveReceipt(receiptData);
-            } else {
+            // Simulate API call
+            setTimeout(() => {
                 // Save to localStorage
                 const savedReceipts = localStorage.getItem('receipts');
                 receipts = savedReceipts ? JSON.parse(savedReceipts) : [];
@@ -901,68 +1260,19 @@
                 localStorage.setItem('receiptCounter', receiptCounter.toString());
                 
                 hideLoading();
-                alert('บันทึกใบเสร็จเรียบร้อยแล้ว!');
+                showNotification('บันทึกใบเสร็จเรียบร้อยแล้ว!', 'success');
                 clearReceipt();
                 
                 // Show receipt preview
                 currentReceiptData = receiptData;
                 viewReceipt(receiptData.id);
-            }
-        }
-
-        function createPDF(receiptId) {
-            if (isGoogleAppsScript) {
-                showLoading();
-                google.script.run
-                    .withSuccessHandler(function(result) {
-                        hideLoading();
-                        if (result.success) {
-                            window.open(result.fileUrl, '_blank');
-                        } else {
-                            alert('เกิดข้อผิดพลาดในการสร้าง PDF: ' + result.error);
-                        }
-                    })
-                    .withFailureHandler(function(error) {
-                        hideLoading();
-                        alert('เกิดข้อผิดพลาดในการสร้าง PDF: ' + error.message);
-                    })
-                    .createReceiptPDF(receiptId);
-            } else {
-                // For demo purposes, show print dialog
-                const receipt = receipts.find(r => r.id == receiptId);
-                if (receipt) {
-                    currentReceiptData = receipt;
-                    viewReceipt(receiptId);
-                }
-            }
+            }, 1000);
         }
 
         // Reports functionality
         function loadReceipts() {
-            if (isGoogleAppsScript) {
-                showLoading();
-                google.script.run
-                    .withSuccessHandler(function(result) {
-                        hideLoading();
-                        receipts = result || [];
-                        displayReceipts(receipts);
-                        updateSummary(receipts);
-                    })
-                    .withFailureHandler(function(error) {
-                        hideLoading();
-                        console.error('Error loading receipts:', error);
-                        loadReceiptsFromStorage();
-                    })
-                    .getReceipts();
-            } else {
-                loadReceiptsFromStorage();
-            }
-        }
-
-        function loadReceiptsFromStorage() {
             const savedReceipts = localStorage.getItem('receipts');
             receipts = savedReceipts ? JSON.parse(savedReceipts) : [];
-            console.log('Loaded receipts from storage:', receipts);
             displayReceipts(receipts);
             updateSummary(receipts);
         }
@@ -1002,7 +1312,7 @@
             const tbody = document.getElementById('receiptsList');
             
             if (receiptList.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-purple-600">ไม่พบข้อมูลใบเสร็จ</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-12 text-center text-gray-500"><div class="text-lg mb-2">ไม่พบข้อมูลใบเสร็จ</div><div class="text-sm">ลองสร้างใบเสร็จใหม่หรือปรับเปลี่ยนเงื่อนไขการค้นหา</div></td></tr>';
                 return;
             }
             
@@ -1011,21 +1321,49 @@
                 const hasSlip = receipt.paymentSlip ? true : false;
                 
                 return `
-                    <tr class="hover:bg-purple-50">
-                        <td class="px-4 py-3 border border-purple-200">${receipt.receiptNumber}</td>
-                        <td class="px-4 py-3 border border-purple-200">${formatThaiDate(receipt.date)}</td>
-                        <td class="px-4 py-3 border border-purple-200">${receipt.payerName}</td>
-                        <td class="px-4 py-3 border border-purple-200">${receipt.payerOrganization || '-'}</td>
-                        <td class="px-4 py-3 border border-purple-200 text-right">${totalAmount.toFixed(2)}</td>
-                        <td class="px-4 py-3 border border-purple-200 text-center">
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-6 py-4">
+                            <div class="font-medium text-gray-800">${receipt.receiptNumber}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="text-gray-700">${formatThaiDate(receipt.date)}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="font-medium text-gray-800">${receipt.payerName}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="text-gray-700">${receipt.payerOrganization || '-'}</div>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <div class="font-semibold text-gray-800">${totalAmount.toLocaleString('th-TH', {minimumFractionDigits: 2})}</div>
+                        </td>
+                        <td class="px-6 py-4 text-center">
                             ${hasSlip ? 
-                                `<button onclick="viewPaymentSlip('${receipt.paymentSlip}')" class="bg-green-500 text-white px-2 py-1 rounded text-xs hover:bg-green-600">ดูสลิป</button>` : 
-                                '<span class="text-gray-400 text-xs">ไม่มี</span>'
+                                `<button onclick="viewPaymentSlip('${receipt.paymentSlip}')" class="bg-green-500 text-white px-3 py-2 rounded-lg text-sm hover:bg-green-600 transition">
+                                    <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                    ดูสลิป
+                                </button>` : 
+                                '<span class="text-gray-400 text-sm">ไม่มี</span>'
                             }
                         </td>
-                        <td class="px-4 py-3 border border-purple-200 text-center">
-                            <button onclick="viewReceipt(${receipt.id})" class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600 mr-1">ดู</button>
-                            <button onclick="downloadPDF(${receipt.id})" class="bg-purple-500 text-white px-3 py-1 rounded text-sm hover:bg-purple-600">PDF</button>
+                        <td class="px-6 py-4 text-center">
+                            <div class="flex justify-center space-x-2">
+                                <button onclick="viewReceipt(${receipt.id})" class="bg-blue-500 text-white px-3 py-2 rounded-lg text-sm hover:bg-blue-600 transition">
+                                    <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                    ดู
+                                </button>
+                                <button onclick="downloadPDF(${receipt.id})" class="bg-purple-500 text-white px-3 py-2 rounded-lg text-sm hover:bg-purple-600 transition">
+                                    <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                    PDF
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -1043,9 +1381,9 @@
             
             const avgAmount = totalReceipts > 0 ? totalRevenue / totalReceipts : 0;
             
-            document.getElementById('totalReceipts').textContent = totalReceipts;
-            document.getElementById('totalRevenue').textContent = totalRevenue.toFixed(2);
-            document.getElementById('avgAmount').textContent = avgAmount.toFixed(2);
+            document.getElementById('totalReceipts').textContent = totalReceipts.toLocaleString('th-TH');
+            document.getElementById('totalRevenue').textContent = totalRevenue.toLocaleString('th-TH', {minimumFractionDigits: 2});
+            document.getElementById('avgAmount').textContent = avgAmount.toLocaleString('th-TH', {minimumFractionDigits: 2});
         }
 
         function formatThaiDate(dateString) {
@@ -1071,78 +1409,92 @@
             // Generate receipt preview
             const preview = document.getElementById('receiptPreview');
             preview.innerHTML = `
-                <div class="text-center mb-6">
-                    <h2 class="text-2xl font-bold text-purple-800">ใบเสร็จรับเงิน</h2>
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">ใบเสร็จรับเงิน</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto rounded"></div>
                 </div>
                 
-                <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="grid grid-cols-2 gap-6 mb-8">
                     <div>
-                        <strong>เลขที่ใบเสร็จ:</strong> ${receipt.receiptNumber}
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="text-sm text-gray-600 mb-1">เลขที่ใบเสร็จ</div>
+                            <div class="text-lg font-bold text-gray-800">${receipt.receiptNumber}</div>
+                        </div>
                     </div>
                     <div class="text-right">
-                        <strong>วันที่:</strong> ${formatThaiDate(receipt.date)}
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="text-sm text-gray-600 mb-1">วันที่</div>
+                            <div class="text-lg font-bold text-gray-800">${formatThaiDate(receipt.date)}</div>
+                        </div>
                     </div>
                 </div>
                 
-                <div class="mb-6">
-                    <div class="mb-2"><strong>ได้รับเงินจาก:</strong> ${receipt.payerName}</div>
-                    <div class="mb-2"><strong>หน่วยงาน:</strong> ${receipt.payerOrganization || '-'}</div>
-                    <div class="mb-2"><strong>ที่อยู่:</strong> ${receipt.payerAddress || '-'}</div>
+                <div class="bg-gray-50 p-6 rounded-xl mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">ข้อมูลผู้ชำระเงิน</h3>
+                    <div class="space-y-2">
+                        <div><span class="font-medium text-gray-700">ชื่อ:</span> ${receipt.payerName}</div>
+                        <div><span class="font-medium text-gray-700">หน่วยงาน:</span> ${receipt.payerOrganization || '-'}</div>
+                        <div><span class="font-medium text-gray-700">ที่อยู่:</span> ${receipt.payerAddress || '-'}</div>
+                    </div>
                 </div>
                 
-                <div class="mb-6">
-                    <h3 class="font-semibold mb-3">รายการ:</h3>
-                    <table class="w-full border border-purple-200">
-                        <thead class="bg-purple-100">
-                            <tr>
-                                <th class="px-3 py-2 border border-purple-200">ลำดับ</th>
-                                <th class="px-3 py-2 border border-purple-200">รายการ</th>
-                                <th class="px-3 py-2 border border-purple-200">จำนวน</th>
-                                <th class="px-3 py-2 border border-purple-200">ราคาต่อหน่วย</th>
-                                <th class="px-3 py-2 border border-purple-200">จำนวนเงิน</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${receipt.items.map((item, index) => `
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">รายการสินค้า/บริการ</h3>
+                    <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+                        <table class="w-full">
+                            <thead class="bg-gray-100">
                                 <tr>
-                                    <td class="px-3 py-2 border border-purple-200 text-center">${index + 1}</td>
-                                    <td class="px-3 py-2 border border-purple-200">${item.description}</td>
-                                    <td class="px-3 py-2 border border-purple-200 text-center">${item.quantity}</td>
-                                    <td class="px-3 py-2 border border-purple-200 text-right">${item.price}</td>
-                                    <td class="px-3 py-2 border border-purple-200 text-right">${item.total}</td>
+                                    <th class="px-4 py-3 text-gray-700 font-medium">ลำดับ</th>
+                                    <th class="px-4 py-3 text-left text-gray-700 font-medium">รายการ</th>
+                                    <th class="px-4 py-3 text-gray-700 font-medium">จำนวน</th>
+                                    <th class="px-4 py-3 text-gray-700 font-medium">ราคาต่อหน่วย</th>
+                                    <th class="px-4 py-3 text-gray-700 font-medium">จำนวนเงิน</th>
                                 </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                ${receipt.items.map((item, index) => `
+                                    <tr>
+                                        <td class="px-4 py-3 text-center">${index + 1}</td>
+                                        <td class="px-4 py-3">${item.description}</td>
+                                        <td class="px-4 py-3 text-center">${item.quantity}</td>
+                                        <td class="px-4 py-3 text-right">${parseFloat(item.price).toLocaleString('th-TH', {minimumFractionDigits: 2})}</td>
+                                        <td class="px-4 py-3 text-right font-medium">${parseFloat(item.total).toLocaleString('th-TH', {minimumFractionDigits: 2})}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
                 
-                <div class="bg-purple-50 p-4 rounded mb-6">
-                    <div class="flex justify-between items-center text-lg font-semibold">
+                <div class="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-xl border border-purple-200 mb-8">
+                    <div class="flex justify-between items-center text-xl font-bold text-gray-800 mb-2">
                         <span>รวมเป็นเงิน:</span>
-                        <span>${receipt.totalAmount}</span>
+                        <span class="text-purple-600">${receipt.totalAmount}</span>
                     </div>
-                    <div class="mt-2">
+                    <div class="text-gray-700">
                         <span class="font-medium">ตัวอักษร: </span>
-                        <span>${receipt.totalText}</span>
+                        <span class="italic">${receipt.totalText}</span>
                     </div>
                 </div>
                 
                 ${receipt.paymentSlip ? `
-                    <div class="mb-6">
-                        <h3 class="font-semibold mb-3">สลิปโอนเงิน:</h3>
-                        <div class="text-center">
-                            <img src="${receipt.paymentSlip}" alt="สลิปโอนเงิน" class="max-w-xs mx-auto rounded-lg shadow-md cursor-pointer" onclick="viewPaymentSlip('${receipt.paymentSlip}')">
-                            <p class="text-sm text-purple-600 mt-2">คลิกเพื่อดูขนาดเต็ม</p>
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">สลิปโอนเงิน</h3>
+                        <div class="text-center bg-gray-50 p-6 rounded-xl">
+                            <img src="${receipt.paymentSlip}" alt="สลิปโอนเงิน" class="max-w-xs mx-auto rounded-lg shadow-lg cursor-pointer hover:shadow-xl transition" onclick="viewPaymentSlip('${receipt.paymentSlip}')">
+                            <p class="text-sm text-gray-600 mt-3">คลิกเพื่อดูขนาดเต็ม</p>
                         </div>
                     </div>
                 ` : ''}
                 
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-2 gap-6 pt-6 border-t border-gray-200">
                     <div>
-                        <strong>ผู้รับเงิน:</strong> ${receipt.receiverName || '-'}
+                        <div class="text-sm text-gray-600 mb-2">ผู้รับเงิน</div>
+                        <div class="font-medium text-gray-800">${receipt.receiverName || '-'}</div>
                     </div>
                     <div class="text-right">
-                        <strong>ลายเซ็น:</strong> ________________
+                        <div class="text-sm text-gray-600 mb-2">ลายเซ็น</div>
+                        <div class="border-b-2 border-gray-300 w-32 ml-auto"></div>
                     </div>
                 </div>
             `;
@@ -1158,16 +1510,16 @@
         function downloadReceiptPDF() {
             if (!currentReceiptData) return;
             
-            if (isGoogleAppsScript) {
-                createPDF(currentReceiptData.id);
-            } else {
-                // For demo, open print dialog
-                window.print();
-            }
+            // For demo, open print dialog
+            window.print();
         }
 
         function downloadPDF(receiptId) {
-            createPDF(receiptId);
+            const receipt = receipts.find(r => r.id == receiptId);
+            if (receipt) {
+                currentReceiptData = receipt;
+                viewReceipt(receiptId);
+            }
         }
 
         function refreshReceipts() {
@@ -1178,10 +1530,51 @@
             
             // Reload all receipts
             loadReceipts();
+            showNotification('รีเฟรชข้อมูลเรียบร้อยแล้ว', 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transform transition-all duration-300 translate-x-full`;
+            
+            const colors = {
+                success: 'bg-green-500 text-white',
+                error: 'bg-red-500 text-white',
+                info: 'bg-blue-500 text-white',
+                warning: 'bg-yellow-500 text-white'
+            };
+            
+            notification.className += ` ${colors[type] || colors.info}`;
+            notification.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        ${type === 'success' ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>' :
+                          type === 'error' ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>' :
+                          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>'}
+                    </svg>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
         }
 
         // Initialize
         addItem(); // Add first item row
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9793b3b231687331',t:'MTc1Njg4NjMwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9793cf80444b7331',t:'MTc1Njg4NzQ0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
