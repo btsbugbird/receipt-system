@@ -204,6 +204,28 @@
                         </div>
                     </div>
 
+                    <!-- Payment Slip Upload -->
+                    <div>
+                        <label class="block text-purple-700 font-medium mb-2">แนบสลิปโอนเงิน (ถ้ามี)</label>
+                        <div class="border-2 border-dashed border-purple-300 rounded-lg p-6 text-center">
+                            <input type="file" id="paymentSlip" accept="image/*" class="hidden" onchange="handleFileUpload(this)">
+                            <div id="uploadArea" onclick="document.getElementById('paymentSlip').click()" class="cursor-pointer">
+                                <svg class="mx-auto h-12 w-12 text-purple-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <p class="text-purple-600 font-medium">คลิกเพื่อเลือกไฟล์รูป</p>
+                                <p class="text-purple-500 text-sm">รองรับไฟล์ JPG, PNG, GIF</p>
+                            </div>
+                            <div id="previewArea" class="hidden">
+                                <img id="imagePreview" class="mx-auto max-w-xs max-h-48 rounded-lg shadow-md mb-4">
+                                <div class="flex justify-center space-x-2">
+                                    <button type="button" onclick="removeImage()" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">ลบรูป</button>
+                                    <button type="button" onclick="document.getElementById('paymentSlip').click()" class="bg-purple-500 text-white px-3 py-1 rounded text-sm hover:bg-purple-600">เปลี่ยนรูป</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Signature -->
                     <div class="grid md:grid-cols-2 gap-4">
                         <div>
@@ -258,6 +280,7 @@
                                 <th class="px-4 py-3 text-left text-purple-800 border border-purple-200">ผู้ชำระเงิน</th>
                                 <th class="px-4 py-3 text-left text-purple-800 border border-purple-200">หน่วยงาน</th>
                                 <th class="px-4 py-3 text-right text-purple-800 border border-purple-200">จำนวนเงิน</th>
+                                <th class="px-4 py-3 text-center text-purple-800 border border-purple-200">สลิป</th>
                                 <th class="px-4 py-3 text-center text-purple-800 border border-purple-200">จัดการ</th>
                             </tr>
                         </thead>
@@ -314,6 +337,20 @@
                 </div>
             </div>
         </div>
+
+        <!-- Image Viewer Modal -->
+        <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-75 hidden z-50">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="relative max-w-4xl w-full">
+                    <button onclick="closeImageModal()" class="absolute top-4 right-4 text-white hover:text-gray-300 z-10">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                    <img id="modalImage" class="w-full h-auto max-h-screen object-contain rounded-lg">
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -323,6 +360,7 @@
         let currentReceiptData = null;
         let currentEditId = null;
         let receiptCounter = 1;
+        let currentPaymentSlip = null;
 
         // Check if running in Google Apps Script environment
         const isGoogleAppsScript = typeof google !== 'undefined' && google.script && google.script.run;
@@ -381,6 +419,56 @@
                 document.getElementById('endDate').value = '';
                 loadReceipts();
             }
+        }
+
+        // File upload functionality
+        function handleFileUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            // Check file type
+            if (!file.type.startsWith('image/')) {
+                alert('กรุณาเลือกไฟล์รูปภาพเท่านั้น');
+                input.value = '';
+                return;
+            }
+
+            // Check file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('ไฟล์รูปภาพต้องมีขนาดไม่เกิน 5MB');
+                input.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentPaymentSlip = e.target.result;
+                
+                // Show preview
+                document.getElementById('uploadArea').classList.add('hidden');
+                document.getElementById('previewArea').classList.remove('hidden');
+                document.getElementById('imagePreview').src = currentPaymentSlip;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeImage() {
+            currentPaymentSlip = null;
+            document.getElementById('paymentSlip').value = '';
+            document.getElementById('uploadArea').classList.remove('hidden');
+            document.getElementById('previewArea').classList.add('hidden');
+            document.getElementById('imagePreview').src = '';
+        }
+
+        function viewPaymentSlip(imageData) {
+            if (imageData) {
+                document.getElementById('modalImage').src = imageData;
+                document.getElementById('imageModal').classList.remove('hidden');
+            }
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.add('hidden');
         }
 
         // Customer management
@@ -719,6 +807,7 @@
         function clearReceipt() {
             document.getElementById('receiptForm').reset();
             document.getElementById('itemsTable').innerHTML = '';
+            removeImage();
             generateReceiptNumber();
             setTodayDate();
             calculateTotal();
@@ -776,7 +865,8 @@
                 receiverName: receiverName,
                 items: items,
                 totalAmount: totalAmount,
-                totalText: totalText
+                totalText: totalText,
+                paymentSlip: currentPaymentSlip
             };
             
             showLoading();
@@ -912,12 +1002,14 @@
             const tbody = document.getElementById('receiptsList');
             
             if (receiptList.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-purple-600">ไม่พบข้อมูลใบเสร็จ</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-purple-600">ไม่พบข้อมูลใบเสร็จ</td></tr>';
                 return;
             }
             
             tbody.innerHTML = receiptList.map(receipt => {
                 const totalAmount = parseFloat(receipt.totalAmount.replace(' บาท', '')) || 0;
+                const hasSlip = receipt.paymentSlip ? true : false;
+                
                 return `
                     <tr class="hover:bg-purple-50">
                         <td class="px-4 py-3 border border-purple-200">${receipt.receiptNumber}</td>
@@ -925,6 +1017,12 @@
                         <td class="px-4 py-3 border border-purple-200">${receipt.payerName}</td>
                         <td class="px-4 py-3 border border-purple-200">${receipt.payerOrganization || '-'}</td>
                         <td class="px-4 py-3 border border-purple-200 text-right">${totalAmount.toFixed(2)}</td>
+                        <td class="px-4 py-3 border border-purple-200 text-center">
+                            ${hasSlip ? 
+                                `<button onclick="viewPaymentSlip('${receipt.paymentSlip}')" class="bg-green-500 text-white px-2 py-1 rounded text-xs hover:bg-green-600">ดูสลิป</button>` : 
+                                '<span class="text-gray-400 text-xs">ไม่มี</span>'
+                            }
+                        </td>
                         <td class="px-4 py-3 border border-purple-200 text-center">
                             <button onclick="viewReceipt(${receipt.id})" class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600 mr-1">ดู</button>
                             <button onclick="downloadPDF(${receipt.id})" class="bg-purple-500 text-white px-3 py-1 rounded text-sm hover:bg-purple-600">PDF</button>
@@ -1029,6 +1127,16 @@
                     </div>
                 </div>
                 
+                ${receipt.paymentSlip ? `
+                    <div class="mb-6">
+                        <h3 class="font-semibold mb-3">สลิปโอนเงิน:</h3>
+                        <div class="text-center">
+                            <img src="${receipt.paymentSlip}" alt="สลิปโอนเงิน" class="max-w-xs mx-auto rounded-lg shadow-md cursor-pointer" onclick="viewPaymentSlip('${receipt.paymentSlip}')">
+                            <p class="text-sm text-purple-600 mt-2">คลิกเพื่อดูขนาดเต็ม</p>
+                        </div>
+                    </div>
+                ` : ''}
+                
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <strong>ผู้รับเงิน:</strong> ${receipt.receiverName || '-'}
@@ -1075,5 +1183,5 @@
         // Initialize
         addItem(); // Add first item row
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97939967e2ee7331',t:'MTc1Njg4NTIyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9793b3b231687331',t:'MTc1Njg4NjMwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
