@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบออกใบเสร็จออนไลน์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+    </style>
+</head>
+<body class="bg-purple-50 min-h-screen">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center">
+        <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-purple-800 mb-2">ระบบออกใบเสร็จ</h1>
+                <p class="text-purple-600">เข้าสู่ระบบเพื่อจัดการใบเสร็จ</p>
+            </div>
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label class="block text-purple-700 font-medium mb-2">ชื่อผู้ใช้</label>
+                    <input type="text" id="username" class="w-full px-4 py-3 border border-purple-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="กรอกชื่อผู้ใช้" required>
+                </div>
+                <div>
+                    <label class="block text-purple-700 font-medium mb-2">รหัสผ่าน</label>
+                    <input type="password" id="password" class="w-full px-4 py-3 border border-purple-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="กรอกรหัสผ่าน" required>
+                </div>
+                <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition duration-200 font-medium">เข้าสู่ระบบ</button>
+            </form>
+            <div class="mt-4 text-sm text-purple-600 text-center">
+                <p>ทดลองใช้: admin / password</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50">
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
+                <p class="text-purple-700">กำลังประมวลผล...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="hidden">
+        <!-- Navigation -->
+        <nav class="bg-purple-800 text-white p-4">
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 class="text-xl font-bold">ระบบออกใบเสร็จออนไลน์</h1>
+                <div class="space-x-4">
+                    <button onclick="showSection('customers')" class="px-4 py-2 bg-purple-700 rounded hover:bg-purple-600 transition">จัดการลูกค้า</button>
+                    <button onclick="showSection('receipt')" class="px-4 py-2 bg-purple-700 rounded hover:bg-purple-600 transition">สร้างใบเสร็จ</button>
+                    <button onclick="showSection('reports')" class="px-4 py-2 bg-purple-700 rounded hover:bg-purple-600 transition">รายงานใบเสร็จ</button>
+                    <button onclick="logout()" class="px-4 py-2 bg-red-600 rounded hover:bg-red-700 transition">ออกจากระบบ</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Customer Management Section -->
+        <div id="customersSection" class="container mx-auto p-6">
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                <h2 class="text-2xl font-bold text-purple-800 mb-6">จัดการข้อมูลลูกค้า</h2>
+                
+                <!-- Add Customer Form -->
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-purple-700 mb-4">เพิ่มลูกค้าใหม่</h3>
+                        <form id="customerForm" class="space-y-4">
+                            <input type="hidden" id="editCustomerId">
+                            <div>
+                                <label class="block text-purple-700 font-medium mb-1">ชื่อ-นามสกุล</label>
+                                <input type="text" id="customerName" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-purple-700 font-medium mb-1">หน่วยงาน</label>
+                                <input type="text" id="customerOrg" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            </div>
+                            <div>
+                                <label class="block text-purple-700 font-medium mb-1">ที่อยู่</label>
+                                <textarea id="customerAddress" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500" rows="3"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-purple-700 font-medium mb-1">เบอร์โทร</label>
+                                <input type="tel" id="customerPhone" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            </div>
+                            <div>
+                                <label class="block text-purple-700 font-medium mb-1">อีเมล</label>
+                                <input type="email" id="customerEmail" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            </div>
+                            <div class="flex space-x-2">
+                                <button type="submit" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">บันทึก</button>
+                                <button type="button" onclick="clearCustomerForm()" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 transition">ล้างข้อมูล</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Customer List -->
+                    <div>
+                        <h3 class="text-lg font-semibold text-purple-700 mb-4">รายชื่อลูกค้า</h3>
+                        <div class="mb-4">
+                            <input type="text" id="searchCustomer" placeholder="ค้นหาลูกค้า..." class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                        <div class="max-h-96 overflow-y-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-purple-100">
+                                    <tr>
+                                        <th class="px-3 py-2 text-left text-purple-800">ชื่อ</th>
+                                        <th class="px-3 py-2 text-left text-purple-800">หน่วยงาน</th>
+                                        <th class="px-3 py-2 text-center text-purple-800">จัดการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customerList" class="divide-y divide-purple-100">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receipt Creation Section -->
+        <div id="receiptSection" class="container mx-auto p-6 hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-purple-800 mb-6">สร้างใบเสร็จรับเงิน</h2>
+                
+                <form id="receiptForm" class="space-y-6">
+                    <!-- Receipt Header -->
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-purple-700 font-medium mb-2">เลขที่ใบเสร็จ</label>
+                            <input type="text" id="receiptNumber" class="w-full px-3 py-2 border border-purple-200 rounded bg-gray-100" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-purple-700 font-medium mb-2">วันที่</label>
+                            <input type="date" id="receiptDate" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                    </div>
+
+                    <!-- Customer Selection -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-purple-700 font-medium mb-2">เลือกลูกค้า</label>
+                            <select id="customerSelect" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <option value="">-- เลือกลูกค้า หรือกรอกใหม่ --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Customer Details -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-purple-700 font-medium mb-2">ชื่อผู้ชำระเงิน</label>
+                            <input type="text" id="payerName" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500" required>
+                        </div>
+                        <div>
+                            <label class="block text-purple-700 font-medium mb-2">หน่วยงาน</label>
+                            <input type="text" id="payerOrg" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-purple-700 font-medium mb-2">ที่อยู่</label>
+                        <textarea id="payerAddress" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500" rows="3"></textarea>
+                    </div>
+
+                    <!-- Items Table -->
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold text-purple-700">รายการสินค้า/บริการ</h3>
+                            <button type="button" onclick="addItem()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">เพิ่มรายการ</button>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full border border-purple-200">
+                                <thead class="bg-purple-100">
+                                    <tr>
+                                        <th class="px-3 py-2 text-purple-800 border border-purple-200">ลำดับ</th>
+                                        <th class="px-3 py-2 text-purple-800 border border-purple-200">รายการ</th>
+                                        <th class="px-3 py-2 text-purple-800 border border-purple-200">จำนวน</th>
+                                        <th class="px-3 py-2 text-purple-800 border border-purple-200">ราคาต่อหน่วย</th>
+                                        <th class="px-3 py-2 text-purple-800 border border-purple-200">จำนวนเงิน</th>
+                                        <th class="px-3 py-2 text-purple-800 border border-purple-200">จัดการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="itemsTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Total -->
+                    <div class="bg-purple-50 p-4 rounded">
+                        <div class="flex justify-between items-center text-lg font-semibold text-purple-800">
+                            <span>รวมเป็นเงิน:</span>
+                            <span id="totalAmount">0.00 บาท</span>
+                        </div>
+                        <div class="mt-2 text-purple-700">
+                            <span class="font-medium">ตัวอักษร: </span>
+                            <span id="totalText">ศูนย์บาทถ้วน</span>
+                        </div>
+                    </div>
+
+                    <!-- Signature -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-purple-700 font-medium mb-2">ชื่อผู้รับเงิน</label>
+                            <input type="text" id="receiverName" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="ชื่อผู้รับเงิน">
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex space-x-4">
+                        <button type="button" onclick="saveAndCreateReceipt()" class="bg-purple-600 text-white px-6 py-3 rounded hover:bg-purple-700 transition font-medium">บันทึกและสร้างใบเสร็จ</button>
+                        <button type="button" onclick="clearReceipt()" class="bg-gray-500 text-white px-6 py-3 rounded hover:bg-gray-600 transition font-medium">ล้างข้อมูล</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Reports Section -->
+        <div id="reportsSection" class="container mx-auto p-6 hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-purple-800 mb-6">รายงานใบเสร็จรับเงิน</h2>
+                
+                <!-- Search and Filter -->
+                <div class="grid md:grid-cols-5 gap-4 mb-6">
+                    <div>
+                        <label class="block text-purple-700 font-medium mb-2">ค้นหาเลขที่ใบเสร็จ</label>
+                        <input type="text" id="searchReceiptNo" placeholder="กรอกเลขที่ใบเสร็จ..." class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-purple-700 font-medium mb-2">วันที่เริ่มต้น</label>
+                        <input type="date" id="startDate" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-purple-700 font-medium mb-2">วันที่สิ้นสุด</label>
+                        <input type="date" id="endDate" class="w-full px-3 py-2 border border-purple-200 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="searchReceipts()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition w-full">ค้นหา</button>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="refreshReceipts()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition w-full">รีเฟรช</button>
+                    </div>
+                </div>
+
+                <!-- Receipt List -->
+                <div class="overflow-x-auto">
+                    <table class="w-full border border-purple-200">
+                        <thead class="bg-purple-100">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-purple-800 border border-purple-200">เลขที่ใบเสร็จ</th>
+                                <th class="px-4 py-3 text-left text-purple-800 border border-purple-200">วันที่</th>
+                                <th class="px-4 py-3 text-left text-purple-800 border border-purple-200">ผู้ชำระเงิน</th>
+                                <th class="px-4 py-3 text-left text-purple-800 border border-purple-200">หน่วยงาน</th>
+                                <th class="px-4 py-3 text-right text-purple-800 border border-purple-200">จำนวนเงิน</th>
+                                <th class="px-4 py-3 text-center text-purple-800 border border-purple-200">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="receiptsList" class="divide-y divide-purple-100">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Summary -->
+                <div class="mt-6 bg-purple-50 p-4 rounded">
+                    <div class="grid md:grid-cols-3 gap-4 text-center">
+                        <div>
+                            <div class="text-2xl font-bold text-purple-800" id="totalReceipts">0</div>
+                            <div class="text-purple-600">จำนวนใบเสร็จ</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-purple-800" id="totalRevenue">0.00</div>
+                            <div class="text-purple-600">รายได้รวม (บาท)</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-purple-800" id="avgAmount">0.00</div>
+                            <div class="text-purple-600">ค่าเฉลี่ยต่อใบเสร็จ (บาท)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receipt Detail Modal -->
+        <div id="receiptModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-screen overflow-y-auto">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-purple-800">รายละเอียดใบเสร็จ</h3>
+                            <button onclick="closeReceiptModal()" class="text-gray-500 hover:text-gray-700">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- Receipt Preview -->
+                        <div id="receiptPreview" class="border border-purple-200 p-6 bg-white">
+                            <!-- Receipt content will be loaded here -->
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="flex justify-end space-x-4 mt-6">
+                            <button onclick="downloadReceiptPDF()" class="bg-purple-600 text-white px-6 py-2 rounded hover:bg-purple-700 transition">ดาวน์โหลด PDF</button>
+                            <button onclick="closeReceiptModal()" class="bg-gray-500 text-white px-6 py-2 rounded hover:bg-gray-600 transition">ปิด</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let customers = [];
+        let receipts = [];
+        let currentReceiptData = null;
+        let currentEditId = null;
+        let receiptCounter = 1;
+
+        // Check if running in Google Apps Script environment
+        const isGoogleAppsScript = typeof google !== 'undefined' && google.script && google.script.run;
+
+        // Show loading
+        function showLoading() {
+            document.getElementById('loadingScreen').classList.remove('hidden');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingScreen').classList.add('hidden');
+        }
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'admin' && password === 'password') {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                showSection('customers');
+                loadCustomers();
+                setTodayDate();
+            } else {
+                alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+            }
+        });
+
+        function logout() {
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        function showSection(section) {
+            document.getElementById('customersSection').classList.add('hidden');
+            document.getElementById('receiptSection').classList.add('hidden');
+            document.getElementById('reportsSection').classList.add('hidden');
+            
+            if (section === 'customers') {
+                document.getElementById('customersSection').classList.remove('hidden');
+                loadCustomers();
+            } else if (section === 'receipt') {
+                document.getElementById('receiptSection').classList.remove('hidden');
+                loadCustomerOptions();
+                generateReceiptNumber();
+                setTodayDate();
+            } else if (section === 'reports') {
+                document.getElementById('reportsSection').classList.remove('hidden');
+                // Clear search fields
+                document.getElementById('searchReceiptNo').value = '';
+                document.getElementById('startDate').value = '';
+                document.getElementById('endDate').value = '';
+                loadReceipts();
+            }
+        }
+
+        // Customer management
+        document.getElementById('customerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveCustomer();
+        });
+
+        function saveCustomer() {
+            showLoading();
+            
+            const customerData = {
+                id: currentEditId || Date.now(),
+                name: document.getElementById('customerName').value,
+                organization: document.getElementById('customerOrg').value,
+                address: document.getElementById('customerAddress').value,
+                phone: document.getElementById('customerPhone').value,
+                email: document.getElementById('customerEmail').value,
+                isEdit: !!currentEditId
+            };
+
+            if (isGoogleAppsScript) {
+                // Use Google Apps Script
+                google.script.run
+                    .withSuccessHandler(function(result) {
+                        hideLoading();
+                        customers = result;
+                        clearCustomerForm();
+                        displayCustomers();
+                        loadCustomerOptions();
+                        alert('บันทึกข้อมูลลูกค้าเรียบร้อยแล้ว');
+                    })
+                    .withFailureHandler(function(error) {
+                        hideLoading();
+                        alert('เกิดข้อผิดพลาด: ' + error.message);
+                    })
+                    .saveCustomer(customerData);
+            } else {
+                // Use localStorage as fallback
+                if (currentEditId) {
+                    // Update existing customer
+                    const index = customers.findIndex(c => c.id == currentEditId);
+                    if (index !== -1) {
+                        customers[index] = customerData;
+                    }
+                } else {
+                    // Add new customer
+                    customers.push(customerData);
+                }
+                
+                localStorage.setItem('customers', JSON.stringify(customers));
+                
+                hideLoading();
+                clearCustomerForm();
+                displayCustomers();
+                loadCustomerOptions();
+                alert('บันทึกข้อมูลลูกค้าเรียบร้อยแล้ว');
+            }
+        }
+
+        function loadCustomers() {
+            if (isGoogleAppsScript) {
+                showLoading();
+                google.script.run
+                    .withSuccessHandler(function(result) {
+                        hideLoading();
+                        customers = result;
+                        displayCustomers();
+                    })
+                    .withFailureHandler(function(error) {
+                        hideLoading();
+                        console.error('Error loading customers:', error);
+                        // Fallback to localStorage
+                        loadCustomersFromStorage();
+                    })
+                    .getCustomers();
+            } else {
+                loadCustomersFromStorage();
+            }
+        }
+
+        function loadCustomersFromStorage() {
+            const savedCustomers = localStorage.getItem('customers');
+            if (savedCustomers) {
+                customers = JSON.parse(savedCustomers);
+            } else {
+                customers = [];
+            }
+            displayCustomers();
+        }
+
+        function displayCustomers() {
+            const tbody = document.getElementById('customerList');
+            const searchTerm = document.getElementById('searchCustomer').value.toLowerCase();
+            
+            const filteredCustomers = customers.filter(customer => 
+                customer.name.toLowerCase().includes(searchTerm) ||
+                (customer.organization && customer.organization.toLowerCase().includes(searchTerm))
+            );
+
+            tbody.innerHTML = filteredCustomers.map(customer => `
+                <tr class="hover:bg-purple-50">
+                    <td class="px-3 py-2">${customer.name}</td>
+                    <td class="px-3 py-2">${customer.organization || '-'}</td>
+                    <td class="px-3 py-2 text-center">
+                        <button onclick="editCustomer(${customer.id})" class="bg-blue-500 text-white px-2 py-1 rounded text-xs hover:bg-blue-600 mr-1">แก้ไข</button>
+                        <button onclick="deleteCustomer(${customer.id})" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600">ลบ</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function clearCustomerForm() {
+            document.getElementById('customerForm').reset();
+            currentEditId = null;
+        }
+
+        function editCustomer(id) {
+            const customer = customers.find(c => c.id == id);
+            if (customer) {
+                document.getElementById('customerName').value = customer.name;
+                document.getElementById('customerOrg').value = customer.organization || '';
+                document.getElementById('customerAddress').value = customer.address || '';
+                document.getElementById('customerPhone').value = customer.phone || '';
+                document.getElementById('customerEmail').value = customer.email || '';
+                currentEditId = id;
+            }
+        }
+
+        function deleteCustomer(id) {
+            if (confirm('ต้องการลบข้อมูลลูกค้านี้หรือไม่?')) {
+                if (isGoogleAppsScript) {
+                    showLoading();
+                    google.script.run
+                        .withSuccessHandler(function(result) {
+                            hideLoading();
+                            customers = result;
+                            displayCustomers();
+                            loadCustomerOptions();
+                            alert('ลบข้อมูลลูกค้าเรียบร้อยแล้ว');
+                        })
+                        .withFailureHandler(function(error) {
+                            hideLoading();
+                            alert('เกิดข้อผิดพลาด: ' + error.message);
+                        })
+                        .deleteCustomer(id);
+                } else {
+                    // Use localStorage
+                    customers = customers.filter(c => c.id != id);
+                    localStorage.setItem('customers', JSON.stringify(customers));
+                    displayCustomers();
+                    loadCustomerOptions();
+                    alert('ลบข้อมูลลูกค้าเรียบร้อยแล้ว');
+                }
+            }
+        }
+
+        document.getElementById('searchCustomer').addEventListener('input', displayCustomers);
+
+        // Receipt functionality
+        function loadCustomerOptions() {
+            const select = document.getElementById('customerSelect');
+            select.innerHTML = '<option value="">-- เลือกลูกค้า หรือกรอกใหม่ --</option>';
+            
+            customers.forEach(customer => {
+                const option = document.createElement('option');
+                option.value = customer.id;
+                option.textContent = `${customer.name} - ${customer.organization || ''}`;
+                select.appendChild(option);
+            });
+        }
+
+        document.getElementById('customerSelect').addEventListener('change', function() {
+            const customerId = this.value;
+            if (customerId) {
+                const customer = customers.find(c => c.id == customerId);
+                if (customer) {
+                    document.getElementById('payerName').value = customer.name;
+                    document.getElementById('payerOrg').value = customer.organization || '';
+                    document.getElementById('payerAddress').value = customer.address || '';
+                }
+            } else {
+                document.getElementById('payerName').value = '';
+                document.getElementById('payerOrg').value = '';
+                document.getElementById('payerAddress').value = '';
+            }
+        });
+
+        function generateReceiptNumber() {
+            if (isGoogleAppsScript) {
+                google.script.run
+                    .withSuccessHandler(function(counter) {
+                        document.getElementById('receiptNumber').value = String(counter).padStart(4, '0');
+                    })
+                    .withFailureHandler(function(error) {
+                        // Fallback to local counter
+                        const savedCounter = localStorage.getItem('receiptCounter') || '1';
+                        receiptCounter = parseInt(savedCounter);
+                        document.getElementById('receiptNumber').value = String(receiptCounter).padStart(4, '0');
+                    })
+                    .getReceiptCounter();
+            } else {
+                const savedCounter = localStorage.getItem('receiptCounter') || '1';
+                receiptCounter = parseInt(savedCounter);
+                document.getElementById('receiptNumber').value = String(receiptCounter).padStart(4, '0');
+            }
+        }
+
+        function setTodayDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('receiptDate').value = today;
+        }
+
+        function addItem() {
+            const tbody = document.getElementById('itemsTable');
+            const rowCount = tbody.children.length + 1;
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td class="px-3 py-2 border border-purple-200 text-center">${rowCount}</td>
+                <td class="px-3 py-2 border border-purple-200">
+                    <input type="text" class="w-full px-2 py-1 border-0 focus:outline-none" placeholder="รายการสินค้า/บริการ">
+                </td>
+                <td class="px-3 py-2 border border-purple-200">
+                    <input type="number" class="w-full px-2 py-1 border-0 focus:outline-none text-center quantity" min="1" value="1" onchange="calculateRowTotal(this)">
+                </td>
+                <td class="px-3 py-2 border border-purple-200">
+                    <input type="number" class="w-full px-2 py-1 border-0 focus:outline-none text-right price" min="0" step="0.01" onchange="calculateRowTotal(this)">
+                </td>
+                <td class="px-3 py-2 border border-purple-200 text-right total">0.00</td>
+                <td class="px-3 py-2 border border-purple-200 text-center">
+                    <button type="button" onclick="removeItem(this)" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600">ลบ</button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        }
+
+        function removeItem(button) {
+            const row = button.closest('tr');
+            row.remove();
+            updateRowNumbers();
+            calculateTotal();
+        }
+
+        function updateRowNumbers() {
+            const rows = document.querySelectorAll('#itemsTable tr');
+            rows.forEach((row, index) => {
+                row.children[0].textContent = index + 1;
+            });
+        }
+
+        function calculateRowTotal(input) {
+            const row = input.closest('tr');
+            const quantity = parseFloat(row.querySelector('.quantity').value) || 0;
+            const price = parseFloat(row.querySelector('.price').value) || 0;
+            const total = quantity * price;
+            
+            row.querySelector('.total').textContent = total.toFixed(2);
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const totals = document.querySelectorAll('#itemsTable .total');
+            let grandTotal = 0;
+            
+            totals.forEach(total => {
+                grandTotal += parseFloat(total.textContent) || 0;
+            });
+            
+            document.getElementById('totalAmount').textContent = grandTotal.toFixed(2) + ' บาท';
+            document.getElementById('totalText').textContent = numberToThaiText(grandTotal);
+        }
+
+        function numberToThaiText(number) {
+            const ones = ['', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'];
+            const tens = ['', '', 'ยี่', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'];
+            const units = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน', 'ล้าน'];
+            
+            if (number === 0) return 'ศูนย์บาทถ้วน';
+            
+            const [integerPart, decimalPart] = number.toFixed(2).split('.');
+            let result = '';
+            
+            // Convert integer part
+            const digits = integerPart.split('').reverse();
+            for (let i = 0; i < digits.length; i++) {
+                const digit = parseInt(digits[i]);
+                if (digit === 0) continue;
+                
+                if (i === 1 && digit === 1) {
+                    result = 'สิบ' + result;
+                } else if (i === 1 && digit === 2) {
+                    result = 'ยี่สิบ' + result;
+                } else if (i === 1) {
+                    result = ones[digit] + 'สิบ' + result;
+                } else if (i === 0 && digit === 1 && digits[1] && parseInt(digits[1]) > 0) {
+                    result = 'เอ็ด' + result;
+                } else {
+                    result = ones[digit] + (units[i] || '') + result;
+                }
+            }
+            
+            result += 'บาท';
+            
+            // Handle decimal part
+            if (parseInt(decimalPart) === 0) {
+                result += 'ถ้วน';
+            } else {
+                const satangDigits = decimalPart.split('');
+                let satangText = '';
+                
+                if (parseInt(satangDigits[0]) > 0) {
+                    if (parseInt(satangDigits[0]) === 1 && parseInt(satangDigits[1]) > 0) {
+                        satangText += 'สิบ';
+                    } else if (parseInt(satangDigits[0]) === 2) {
+                        satangText += 'ยี่สิบ';
+                    } else {
+                        satangText += ones[parseInt(satangDigits[0])] + 'สิบ';
+                    }
+                }
+                
+                if (parseInt(satangDigits[1]) > 0) {
+                    if (parseInt(satangDigits[1]) === 1 && parseInt(satangDigits[0]) > 0) {
+                        satangText += 'เอ็ด';
+                    } else {
+                        satangText += ones[parseInt(satangDigits[1])];
+                    }
+                }
+                
+                result += satangText + 'สตางค์';
+            }
+            
+            return result;
+        }
+
+        function clearReceipt() {
+            document.getElementById('receiptForm').reset();
+            document.getElementById('itemsTable').innerHTML = '';
+            generateReceiptNumber();
+            setTodayDate();
+            calculateTotal();
+        }
+
+        function saveAndCreateReceipt() {
+            const receiptNo = document.getElementById('receiptNumber').value;
+            const receiptDate = document.getElementById('receiptDate').value;
+            const payerName = document.getElementById('payerName').value;
+            const payerOrg = document.getElementById('payerOrg').value;
+            const payerAddress = document.getElementById('payerAddress').value;
+            const receiverName = document.getElementById('receiverName').value;
+            const totalAmount = document.getElementById('totalAmount').textContent;
+            const totalText = document.getElementById('totalText').textContent;
+            
+            if (!payerName.trim()) {
+                alert('กรุณากรอกชื่อผู้ชำระเงิน');
+                return;
+            }
+            
+            // Collect items data
+            const items = [];
+            const rows = document.querySelectorAll('#itemsTable tr');
+            rows.forEach((row, index) => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length > 0) {
+                    const item = cells[1].querySelector('input').value;
+                    const qty = cells[2].querySelector('input').value;
+                    const price = cells[3].querySelector('input').value;
+                    const total = cells[4].textContent;
+                    
+                    if (item.trim()) {
+                        items.push({
+                            description: item,
+                            quantity: qty,
+                            price: price,
+                            total: total
+                        });
+                    }
+                }
+            });
+            
+            if (items.length === 0) {
+                alert('กรุณาเพิ่มรายการสินค้า/บริการ');
+                return;
+            }
+            
+            const receiptData = {
+                id: Date.now(),
+                receiptNumber: receiptNo,
+                date: receiptDate,
+                payerName: payerName,
+                payerOrganization: payerOrg,
+                payerAddress: payerAddress,
+                receiverName: receiverName,
+                items: items,
+                totalAmount: totalAmount,
+                totalText: totalText
+            };
+            
+            showLoading();
+            
+            if (isGoogleAppsScript) {
+                google.script.run
+                    .withSuccessHandler(function(result) {
+                        hideLoading();
+                        if (result.success) {
+                            alert('บันทึกใบเสร็จเรียบร้อยแล้ว!');
+                            clearReceipt();
+                            // Create PDF
+                            createPDF(result.id);
+                        } else {
+                            alert('เกิดข้อผิดพลาดในการบันทึกใบเสร็จ');
+                        }
+                    })
+                    .withFailureHandler(function(error) {
+                        hideLoading();
+                        alert('เกิดข้อผิดพลาด: ' + error.message);
+                    })
+                    .saveReceipt(receiptData);
+            } else {
+                // Save to localStorage
+                const savedReceipts = localStorage.getItem('receipts');
+                receipts = savedReceipts ? JSON.parse(savedReceipts) : [];
+                receipts.unshift(receiptData);
+                localStorage.setItem('receipts', JSON.stringify(receipts));
+                
+                // Update counter
+                receiptCounter++;
+                localStorage.setItem('receiptCounter', receiptCounter.toString());
+                
+                hideLoading();
+                alert('บันทึกใบเสร็จเรียบร้อยแล้ว!');
+                clearReceipt();
+                
+                // Show receipt preview
+                currentReceiptData = receiptData;
+                viewReceipt(receiptData.id);
+            }
+        }
+
+        function createPDF(receiptId) {
+            if (isGoogleAppsScript) {
+                showLoading();
+                google.script.run
+                    .withSuccessHandler(function(result) {
+                        hideLoading();
+                        if (result.success) {
+                            window.open(result.fileUrl, '_blank');
+                        } else {
+                            alert('เกิดข้อผิดพลาดในการสร้าง PDF: ' + result.error);
+                        }
+                    })
+                    .withFailureHandler(function(error) {
+                        hideLoading();
+                        alert('เกิดข้อผิดพลาดในการสร้าง PDF: ' + error.message);
+                    })
+                    .createReceiptPDF(receiptId);
+            } else {
+                // For demo purposes, show print dialog
+                const receipt = receipts.find(r => r.id == receiptId);
+                if (receipt) {
+                    currentReceiptData = receipt;
+                    viewReceipt(receiptId);
+                }
+            }
+        }
+
+        // Reports functionality
+        function loadReceipts() {
+            if (isGoogleAppsScript) {
+                showLoading();
+                google.script.run
+                    .withSuccessHandler(function(result) {
+                        hideLoading();
+                        receipts = result || [];
+                        displayReceipts(receipts);
+                        updateSummary(receipts);
+                    })
+                    .withFailureHandler(function(error) {
+                        hideLoading();
+                        console.error('Error loading receipts:', error);
+                        loadReceiptsFromStorage();
+                    })
+                    .getReceipts();
+            } else {
+                loadReceiptsFromStorage();
+            }
+        }
+
+        function loadReceiptsFromStorage() {
+            const savedReceipts = localStorage.getItem('receipts');
+            receipts = savedReceipts ? JSON.parse(savedReceipts) : [];
+            console.log('Loaded receipts from storage:', receipts);
+            displayReceipts(receipts);
+            updateSummary(receipts);
+        }
+
+        function searchReceipts() {
+            const searchNo = document.getElementById('searchReceiptNo').value.toLowerCase();
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            
+            let filteredReceipts = receipts;
+            
+            // Filter by receipt number
+            if (searchNo) {
+                filteredReceipts = filteredReceipts.filter(receipt => 
+                    receipt.receiptNumber.toLowerCase().includes(searchNo)
+                );
+            }
+            
+            // Filter by date range
+            if (startDate) {
+                filteredReceipts = filteredReceipts.filter(receipt => 
+                    receipt.date >= startDate
+                );
+            }
+            
+            if (endDate) {
+                filteredReceipts = filteredReceipts.filter(receipt => 
+                    receipt.date <= endDate
+                );
+            }
+            
+            displayReceipts(filteredReceipts);
+            updateSummary(filteredReceipts);
+        }
+
+        function displayReceipts(receiptList) {
+            const tbody = document.getElementById('receiptsList');
+            
+            if (receiptList.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-purple-600">ไม่พบข้อมูลใบเสร็จ</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = receiptList.map(receipt => {
+                const totalAmount = parseFloat(receipt.totalAmount.replace(' บาท', '')) || 0;
+                return `
+                    <tr class="hover:bg-purple-50">
+                        <td class="px-4 py-3 border border-purple-200">${receipt.receiptNumber}</td>
+                        <td class="px-4 py-3 border border-purple-200">${formatThaiDate(receipt.date)}</td>
+                        <td class="px-4 py-3 border border-purple-200">${receipt.payerName}</td>
+                        <td class="px-4 py-3 border border-purple-200">${receipt.payerOrganization || '-'}</td>
+                        <td class="px-4 py-3 border border-purple-200 text-right">${totalAmount.toFixed(2)}</td>
+                        <td class="px-4 py-3 border border-purple-200 text-center">
+                            <button onclick="viewReceipt(${receipt.id})" class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600 mr-1">ดู</button>
+                            <button onclick="downloadPDF(${receipt.id})" class="bg-purple-500 text-white px-3 py-1 rounded text-sm hover:bg-purple-600">PDF</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateSummary(receiptList) {
+            const totalReceipts = receiptList.length;
+            let totalRevenue = 0;
+            
+            receiptList.forEach(receipt => {
+                const amount = parseFloat(receipt.totalAmount.replace(' บาท', '')) || 0;
+                totalRevenue += amount;
+            });
+            
+            const avgAmount = totalReceipts > 0 ? totalRevenue / totalReceipts : 0;
+            
+            document.getElementById('totalReceipts').textContent = totalReceipts;
+            document.getElementById('totalRevenue').textContent = totalRevenue.toFixed(2);
+            document.getElementById('avgAmount').textContent = avgAmount.toFixed(2);
+        }
+
+        function formatThaiDate(dateString) {
+            const date = new Date(dateString);
+            const thaiMonths = [
+                'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
+                'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'
+            ];
+            
+            const day = date.getDate();
+            const month = thaiMonths[date.getMonth()];
+            const year = date.getFullYear() + 543;
+            
+            return `${day} ${month} ${year}`;
+        }
+
+        function viewReceipt(receiptId) {
+            const receipt = receipts.find(r => r.id == receiptId);
+            if (!receipt) return;
+            
+            currentReceiptData = receipt;
+            
+            // Generate receipt preview
+            const preview = document.getElementById('receiptPreview');
+            preview.innerHTML = `
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-purple-800">ใบเสร็จรับเงิน</h2>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <strong>เลขที่ใบเสร็จ:</strong> ${receipt.receiptNumber}
+                    </div>
+                    <div class="text-right">
+                        <strong>วันที่:</strong> ${formatThaiDate(receipt.date)}
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="mb-2"><strong>ได้รับเงินจาก:</strong> ${receipt.payerName}</div>
+                    <div class="mb-2"><strong>หน่วยงาน:</strong> ${receipt.payerOrganization || '-'}</div>
+                    <div class="mb-2"><strong>ที่อยู่:</strong> ${receipt.payerAddress || '-'}</div>
+                </div>
+                
+                <div class="mb-6">
+                    <h3 class="font-semibold mb-3">รายการ:</h3>
+                    <table class="w-full border border-purple-200">
+                        <thead class="bg-purple-100">
+                            <tr>
+                                <th class="px-3 py-2 border border-purple-200">ลำดับ</th>
+                                <th class="px-3 py-2 border border-purple-200">รายการ</th>
+                                <th class="px-3 py-2 border border-purple-200">จำนวน</th>
+                                <th class="px-3 py-2 border border-purple-200">ราคาต่อหน่วย</th>
+                                <th class="px-3 py-2 border border-purple-200">จำนวนเงิน</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${receipt.items.map((item, index) => `
+                                <tr>
+                                    <td class="px-3 py-2 border border-purple-200 text-center">${index + 1}</td>
+                                    <td class="px-3 py-2 border border-purple-200">${item.description}</td>
+                                    <td class="px-3 py-2 border border-purple-200 text-center">${item.quantity}</td>
+                                    <td class="px-3 py-2 border border-purple-200 text-right">${item.price}</td>
+                                    <td class="px-3 py-2 border border-purple-200 text-right">${item.total}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="bg-purple-50 p-4 rounded mb-6">
+                    <div class="flex justify-between items-center text-lg font-semibold">
+                        <span>รวมเป็นเงิน:</span>
+                        <span>${receipt.totalAmount}</span>
+                    </div>
+                    <div class="mt-2">
+                        <span class="font-medium">ตัวอักษร: </span>
+                        <span>${receipt.totalText}</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <strong>ผู้รับเงิน:</strong> ${receipt.receiverName || '-'}
+                    </div>
+                    <div class="text-right">
+                        <strong>ลายเซ็น:</strong> ________________
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('receiptModal').classList.remove('hidden');
+        }
+
+        function closeReceiptModal() {
+            document.getElementById('receiptModal').classList.add('hidden');
+            currentReceiptData = null;
+        }
+
+        function downloadReceiptPDF() {
+            if (!currentReceiptData) return;
+            
+            if (isGoogleAppsScript) {
+                createPDF(currentReceiptData.id);
+            } else {
+                // For demo, open print dialog
+                window.print();
+            }
+        }
+
+        function downloadPDF(receiptId) {
+            createPDF(receiptId);
+        }
+
+        function refreshReceipts() {
+            // Clear search fields
+            document.getElementById('searchReceiptNo').value = '';
+            document.getElementById('startDate').value = '';
+            document.getElementById('endDate').value = '';
+            
+            // Reload all receipts
+            loadReceipts();
+        }
+
+        // Initialize
+        addItem(); // Add first item row
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97939967e2ee7331',t:'MTc1Njg4NTIyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
